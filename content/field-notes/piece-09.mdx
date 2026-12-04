@@ -1,0 +1,145 @@
+---
+title: "Breaking Down the Diffing Algorithm — How Does React Ensure O(n) Complexity for Rendering UI"
+slug: "react-diffing-algorithm-o-n-rendering"
+section: "field-notes"
+type: "Guide"
+description: "Some of the unhinged React things that happen in the background that you'd love to know but don't need to know: reconciliation, diffing, and UI backpressure."
+tags: ["Frontend Engineering", "Software Engineering", "System Design"]
+date: "2026-11-20"
+cover: "https://miro.medium.com/v2/resize:fit:2000/1*q1WS9iOb8hOPAZoU20k6JA.png"
+coverAlt: "Breaking down React's diffing algorithm"
+aspect: "wide"
+draft: false
+---
+
+I attended GitHub Universe, and one of the very interesting conversations I
+overheard there involved the very famous Kent C. Dodds: in this age of AI, you
+really don't need to know this. But I was as curious as a cat.
+
+When we render a page in React, how does it load up instantaneously? If a
+series of UI updates comes in, how does the browser know what to do and when?
+And how does it not mess up?
+
+> We'll look at two areas — reconciliation and the diffing algorithm.
+
+## Reconciliation — What does this mean?
+
+To understand reconciliation, we first need to understand the virtual DOM.
+
+The virtual DOM is a ***lightweight, in-memory representation of your UI,
+built from plain JavaScript objects (React elements)***.
+
+**Creating these objects is cheap, whereas updating the real DOM is expensive
+because it can trigger layout recalculation and repainting.**
+
+> React's goal is to touch the real DOM as little as possible.
+
+Imagine a web page with a form. In a typical React form, each keystroke
+updates state, and every state update causes React to re-render the
+component, producing a new virtual DOM tree that describes how the UI should
+look now.
+
+Now imagine React threw away the entire real DOM and rebuilt it every time
+someone typed into one of the many text fields. Even a simple page would waste
+a lot of processing power, and you would lose things like focus and cursor
+position.
+
+Thankfully, it doesn't work that way!
+
+### So what actually happens on each keystroke?
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:2000/1*oWEI4PtguNfQdmmnx0Yl0A.png"
+  alt="React comparing the previous virtual DOM tree with the new one on each keystroke"
+/>
+
+*React builds the new virtual DOM tree, and this is where reconciliation comes
+in. Reconciliation is the algorithm React uses to compare the previous virtual
+DOM tree with the new one and work out the minimal set of changes needed.*
+
+*Once these differences are identified, React applies only those changes to
+the real DOM in a final step called the commit phase. Note that React compares
+two virtual trees, not the virtual tree against the real DOM.*
+
+*That is reconciliation.*
+
+## What is the Diffing Algorithm and how does it come into the picture?
+
+Diffing is the step where React compares the old virtual DOM tree with the new
+one to find what changed.
+
+Comparing any two trees perfectly takes O(n³) time. For 1,000 elements, that
+is around a billion operations. React avoids this with two assumptions that
+hold for almost every real UI.
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:2000/1*r09UQilbvERJbsw4VQRqfg.png"
+  alt="React's two diffing heuristics: element types and keys"
+/>
+
+**1. Elements of different types produce different trees.**
+
+- React compares the trees level by level, starting from the root.
+- If a `<div>` becomes a `<section>`, React throws away the old subtree and
+  builds a new one.
+- If the type is the same, React keeps the node and only updates the
+  attributes that changed.
+- For components, React keeps the instance and its state, and passes in the
+  new props.
+
+**2. Keys tell React which list items are the same.**
+
+- Without keys, React matches children by position, so adding an item at the
+  top updates every row.
+- With keys, React finds each item by its key and only inserts the new one.
+
+Each node is visited once and key lookups are O(1), so diffing stays O(n).
+React doesn't find the perfect diff. It finds one that is good enough, and it
+finds it fast.
+
+## Understanding UI Backpressure
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:1400/1*ubA0ymngUk5ZU75gQl20cw.png"
+  alt="Updates arriving faster than the UI can render them"
+/>
+
+What happens when updates come in faster than the UI can handle them? This is
+UI backpressure.
+
+The browser needs to draw a new frame roughly every 16 milliseconds. In that
+same window, it also handles clicks, keystrokes and your JavaScript. If React
+holds the main thread too long, typing starts to lag.
+
+Typing should feel instant. Filtering 5,000 results can wait. With
+`useTransition` and `useDeferredValue`, you can mark an update as low
+priority. If a keystroke comes in, React drops that work and restarts with the
+latest state.
+
+### So how does it not mess up?
+
+*The render phase can be paused or thrown away. The commit phase, where React
+touches the real DOM, always runs in one go. The user never sees a
+half-updated screen.*
+
+I see this daily when LLM tokens stream into a chat UI faster than the screen
+can show them.
+
+## This isn't even relevant, because AI writes our code anyway. Why do we still need to know?
+
+I understand where Kent was coming from. You can build a working React app
+today without knowing any of this. AI will happily write your components, your
+lists and your state updates.
+
+But AI writes code that works. It doesn't always write code that works well.
+When a list flickers, when an input loses focus every time you type, or when a
+form resets its state for no clear reason, the cause is usually one of the
+things in this post. It could be a key based on the index, a component that
+changes type between renders, or an urgent update stuck behind a heavy one.
+
+If you don't know how React decides what to update, you can't tell why the
+AI's code is slow. You also can't tell when the AI's fix is just hiding the
+problem. You end up prompting in circles.
+
+Knowing the fundamentals is what lets you review the code instead of just
+accepting it. And honestly, I was curious. Sometimes that is reason enough.
