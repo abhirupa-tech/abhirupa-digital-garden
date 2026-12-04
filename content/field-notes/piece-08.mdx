@@ -1,0 +1,204 @@
+---
+title: "Multi-Agentic Workflow 101: Building Guardrails and Clean Handoffs"
+slug: "multi-agentic-workflow-101-guardrails-clean-handoffs"
+section: "field-notes"
+type: "Guide"
+description: "Command-and-control habits for running parallel agents without context bloat, or review fatigue."
+tags: ["Agentic AI", "Developer Tools", "Software Engineering", "Large Language Models"]
+date: "2026-12-03"
+cover: "https://miro.medium.com/v2/resize:fit:1400/1*B9uvfU5nCa4t5TB3HlRb8Q.png"
+coverAlt: "Multi-Agentic Workflow 101: guardrails and clean handoffs"
+aspect: "wide"
+draft: false
+---
+
+The most common topic that has come up again and again whenever I discuss
+managing and automating your agents is agentic burnout and a complete lack of
+context. Chaos!
+
+With AI getting more powerful, the expectation to get more done in a shorter
+time frame, while not compromising on the work quality, has taken stupendous
+leaps. We are continuously asked to design faster, prototype quicker and ship.
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:1400/1*zmNYS1wNFfp77Q3dv0XTag.png"
+  alt="The pressure to design faster, prototype quicker and ship"
+/>
+
+> Everyone knows the pain.
+
+You almost always don't need better prompts. Refining your command and control
+infrastructure would do the job.
+
+***I'd like to look at this from multiple angles — harnesses, execution loops
+and effective session management.***
+
+### I used to look at Git worktrees — but Git worktrees add a lot of mess and slow your work
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:1400/1*XR80O5E89ZoWv8T_LREqeg.png"
+  alt="Parallel agents working across multiple Git worktrees"
+/>
+
+Don't get me wrong — these are amazing and come highly recommended for
+parallel agent execution, and they help you work on multiple aspects in the
+same branch. But they often introduce certain complications:
+
+- **Spin-up & Dependency Latency:** Creating the worktree takes a second, but
+  running `pnpm install`, `uv sync`, or `cargo build` inside every worktree
+  kills your flow state.
+- **Port & Environment Collisions:** Sharing the same localhost, or querying
+  the same database.
+- **Merge & Orphaned State Debt:** When you spin up 4 worktrees in a rush, you
+  end up with half-finished branches or untracked scratch files.
+
+> One way to manage this is by building **distributed environments.** We can
+> move toward **automated oversight** — where each task gets a fresh,
+> self-contained workspace that spins up and tears down automatically.
+
+Using **one session for one job** is the best way to prevent context bloat. In
+a distributed setup, a central orchestrator spins up a fresh, isolated
+workspace for each task, runs a single-purpose agent session for that one
+ticket or PR, and shuts it down once the job is done — saving you from
+juggling terminal tabs and local folders manually.
+
+I prefer `tmux` **paired with** `tend` as a terminal-native layer for this —
+they handle **supervision and session routing**.
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:1400/0*eAS9dF3z0lIALIE3.png"
+  alt="Terminal sessions supervised and routed with tmux and tend"
+/>
+
+## Understanding Execution Loops and Context Discipline
+
+We can think of execution loops as agents that perform repeated jobs on a set
+frequency. For example, I have a pull request agent set to run every two
+hours. It reviews the PR and flags which specific parts I need to look at.
+
+Since most PRs are now AI-generated, **this lets me ignore the noise, knowing
+the agent has already handled basic tests, test cases, and syntax nitpicks.**
+
+> ***Context discipline, on the other hand, is a great way to reduce agent
+> daydreaming.***
+
+To keep context discipline and prevent agents from daydreaming, you have to
+treat token space like a strict budget. **When sessions run too long, the
+"token tax" grows quadratically, and the agent gets lost in stale tool
+outputs.**
+
+The key is bounded execution — forcing a fresh session for exactly one ticket
+or task, and then killing it. You can enforce this by having the agent write a
+lightweight state file, like a `PROGRESS.md`, to pass essential handoff info
+to the next run, ensuring zero carryover of dead tokens.
+
+## Harnesses Are the Cleanest Way to Enforce Context Discipline
+
+While **context discipline** is the *goal* (**keeping a session focused on one
+task, cutting stale context, and preventing daydreaming**), a **harness** is
+the *machinery* around the agent that makes that happen automatically.
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:1400/1*1MZffugNoCgxpBC3FNsLqg.png"
+  alt="A harness wrapping an agent session with guardrails"
+/>
+
+### In simpler words, it keeps your agent from going rogue.
+
+And this is somewhat how:
+
+- **Scoped context injection:** Instead of dumping the whole repo or a giant
+  chat history into a session, the harness feeds only the specific ticket,
+  relevant files, and a slim state/handoff summary (`PROGRESS.md` or
+  `HANDOFF.md`) at start-up.
+- **Hard boundaries & stop conditions:** A harness can cap turns, file edits,
+  or scope.
+- **Mandatory checkpoints & clean resets:** When a sub-task finishes — or
+  context starts getting noisy — the harness forces a checkpoint write and
+  starts a fresh session rather than dragging bloated history forward.
+- **Deterministic back-pressure before exit:** Before an agent can declare a
+  task done, the harness runs real checks (typechecks, linters, tests, diffs).
+
+> **Deterministic back-pressure** is **a feedback or flow-control mechanism
+> that uses fixed, predictable rules or explicit signals to slow down, block,
+> or reject upstream work when downstream capacity is reached** — but more on
+> this in another blog :-)
+
+### 1. The Harness: Wrapping Sessions with Guardrails & Backpressure
+
+Instead of opening an unguarded session and hoping the model stays scoped, a
+lightweight harness script can assemble a minimal prompt, bound the execution
+loop, and run deterministic checks (like typechecking, linting, or tests)
+before declaring success:
+
+```ts
+import { execSync } from "node:child_process";
+import fs from "node:fs";
+
+interface HarnessConfig {
+  ticketId: string;
+  taskPrompt: string;
+  handoffPath: string;
+  verifyCmds: string[];
+  runAgent: (prompt: string) => Promise<void>;
+}
+
+export async function runAgentHarness(cfg: HarnessConfig) {
+  const previousHandoff = fs.existsSync(cfg.handoffPath)
+    ? fs.readFileSync(cfg.handoffPath, "utf8")
+    : "No prior handoff. Start fresh.";
+
+  // 1. Scoped context injection: only the ticket, rules, and latest handoff
+  const scopedPrompt = [
+    `Ticket: ${cfg.ticketId}`,
+    `Task: ${cfg.taskPrompt}`,
+    `Prior Handoff:\n${previousHandoff}`,
+    `Rules: Stay strictly within scope. Update ${cfg.handoffPath} before finishing.`,
+  ].join("\n\n");
+
+  // 2. Bounded single-session run
+  await cfg.runAgent(scopedPrompt);
+
+  // 3. Deterministic backpressure: verify before accepting completion
+  for (const cmd of cfg.verifyCmds) {
+    execSync(cmd, { stdio: "inherit" });
+  }
+}
+```
+
+### 2. The Handoff File (`HANDOFF.md`): Zero-Bloat Session Baton
+
+When a session finishes — or hits a natural checkpoint — the agent writes a
+concise `HANDOFF.md` so the next session starts crisp instead of dragging tens
+of thousands of stale tool-call tokens forward:
+
+```markdown
+# Handoff: AGENT-412 (Stream Frame Batching)
+
+## Status
+- Completed: Extracted frame buffer helper and added unit tests for flush cadence.
+- In Progress: Wiring cancellation guard on rapid prompt switches.
+- Blocked / Open Questions: None.
+
+## Touched Files
+- `src/stream/frameBuffer.ts`
+- `src/stream/__tests__/frameBuffer.test.ts`
+
+## Verification
+- `pnpm test src/stream/__tests__/frameBuffer.test.ts` — passing
+- `pnpm typecheck` — passing
+
+## Next Session Instructions
+1. Read only `src/stream/frameBuffer.ts` and `src/stream/useStreamController.ts`.
+2. Add epoch-based abort handling when a new stream starts.
+3. Run `pnpm typecheck && pnpm test` and update this file before exiting.
+```
+
+---
+
+The real shift with agentic coding isn't just letting a model write code —
+it's giving it a safe sandbox, a clear single task, a tight feedback loop, and
+automated oversight so it can work independently without going off the rails.
+
+When the environment is disposable and the loop is well-bounded, you can focus
+on direction and review rather than manual cleanup.
