@@ -51,7 +51,7 @@ export function NextUp({ talk }: { talk: Talk }) {
   return (
     <Link
       href={`/speaking/${talk.id}/`}
-      className="group relative isolate block overflow-hidden rounded-[1.75rem] bg-[#1c1410] px-6 py-10 sm:px-10 md:py-14 lg:px-14"
+      className="group relative isolate block overflow-hidden rounded-[1.75rem] bg-[#1c1410] px-6 py-12 sm:px-10 md:min-h-[26rem] md:py-16 lg:px-16 lg:py-20"
     >
       <PhotoBackdrop watermark={talk.event} />
 
@@ -62,11 +62,11 @@ export function NextUp({ talk }: { talk: Talk }) {
         </span>
       </div>
 
-      <h2 className="mt-6 max-w-4xl font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.01em] text-[#fbf6f0] [text-wrap:balance] sm:text-[2.6rem] lg:text-[3.2rem]">
+      <h2 className="mt-6 max-w-4xl font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.01em] text-[#fbf6f0] [text-wrap:balance] sm:text-[2.9rem] lg:text-[3.8rem]">
         {talk.title || 'Talk title coming soon'}
       </h2>
 
-      <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
+      <div className="mt-12 flex flex-wrap items-end justify-between gap-6">
         <dl className="flex flex-wrap gap-x-10 gap-y-4">
           {facts.map(([k, v]) => (
             <div key={k} className="border-l border-white/25 pl-4">
@@ -94,7 +94,7 @@ function Row({ talk, n, upcoming }: { talk: Talk; n: number; upcoming: boolean }
     <li className="border-b border-hairline">
       <Link
         href={`/speaking/${talk.id}/`}
-        className="group grid grid-cols-[2.75rem_1fr_auto] items-start gap-x-4 py-6 sm:grid-cols-[3.5rem_1fr_11rem_auto] sm:gap-x-6 md:py-7"
+        className="group grid grid-cols-[2.75rem_1fr_auto] items-start gap-x-4 py-5 sm:grid-cols-[3.5rem_1fr_11rem_auto] sm:gap-x-6"
       >
         <span className="pt-1.5 font-rounded text-xs font-semibold tabular-nums text-parchment-faint">{pad(n)}</span>
 
@@ -108,7 +108,7 @@ function Row({ talk, n, upcoming }: { talk: Talk; n: number; upcoming: boolean }
             {/* Phones: the date column is hidden, so it rides along here. */}
             <span className="sm:hidden"> · {talkWhen(talk)}</span>
           </span>
-          <span className="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-rounded text-xs font-medium uppercase tracking-[0.12em]">
+          <span className="mt-2 flex flex-wrap gap-x-3 gap-y-1 font-rounded text-xs font-medium uppercase tracking-[0.12em]">
             {upcoming ? (
               <span className="text-highlight">Upcoming</span>
             ) : up.length > 0 ? (
@@ -149,7 +149,7 @@ export function Agenda({ upcoming, past }: { upcoming: Talk[]; past: Talk[] }) {
 /** A call to action, styled apart from the agenda so it doesn't read as a session. */
 export function InvitePanel() {
   return (
-    <div className="flex flex-col gap-6 rounded-[1.75rem] bg-secondary-bg p-7 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+    <div className="flex flex-col gap-6 rounded-[1.75rem] bg-secondary-bg p-6 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-8">
       <div className="max-w-xl">
         <span className="label text-highlight">Speaking requests</span>
         <p className="mt-3 font-display text-2xl font-medium text-parchment md:text-3xl">Want me at your event?</p>

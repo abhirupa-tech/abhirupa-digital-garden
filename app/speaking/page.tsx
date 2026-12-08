@@ -49,19 +49,15 @@ export default function SpeakingPage() {
             <h1 className="mt-3.5 font-display text-[3.6rem] font-semibold leading-[0.95] tracking-[-0.02em] text-parchment [font-variation-settings:'opsz'_144,'SOFT'_50] sm:text-[4.5rem] lg:text-[6rem]">
               From the page <em className="font-normal italic text-highlight">to the stage</em>
             </h1>
-            <p className="mt-5 font-rounded text-lg leading-relaxed text-secondary-text md:text-xl">
-              Talks on building interfaces for agents: the recordings, the decks, and
-              the code you can run yourself.
-            </p>
           </Reveal>
 
           {upcoming[0] && (
-            <Reveal delay={0.08} className="mt-16 md:mt-20">
+            <Reveal delay={0.08} className="mt-10 md:mt-12">
               <NextUp talk={upcoming[0]} />
             </Reveal>
           )}
 
-          <section className="mt-16 md:mt-24" aria-labelledby="sessions">
+          <section className="mt-12 md:mt-16" aria-labelledby="sessions">
             <Reveal>
               <div className="flex items-baseline justify-between gap-4">
                 <h2 id="sessions" className="font-display text-3xl font-medium text-parchment md:text-4xl">
@@ -72,12 +68,12 @@ export default function SpeakingPage() {
                 </span>
               </div>
             </Reveal>
-            <Reveal delay={0.06} className="mt-6">
+            <Reveal delay={0.06} className="mt-4">
               <Agenda upcoming={upcoming} past={past} />
             </Reveal>
           </section>
 
-          <Reveal className="mt-16 md:mt-20">
+          <Reveal className="mt-10 md:mt-12">
             <InvitePanel />
           </Reveal>
         </div>
