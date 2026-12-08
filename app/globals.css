@@ -202,6 +202,12 @@
   @apply font-rounded font-medium leading-snug text-m-heading sm:text-[1.125rem];
 }
 /* Every card/list description — one subheading size site-wide. */
+/* Blog titles on the homepage lists (Practice, Field Notes, Knowledge
+   Library, Design Thinking). Phones: the body size (17px, the same as the
+   section blurbs under each heading) in semibold; sm and up: identical to t-card-title. */
+@utility t-home-title {
+  @apply font-rounded font-semibold leading-snug text-m-body sm:font-medium sm:text-[1.125rem];
+}
 @utility t-card-sub {
   @apply font-rounded leading-relaxed text-m-sub sm:text-[1rem];
 }

@@ -143,7 +143,7 @@ export default function ToolkitPage() {
           <h1 className="mt-4 font-display text-section font-medium leading-[1.05] text-parchment">
             The components I write with
           </h1>
-          <p className="mt-4 font-rounded text-m-sub leading-normal text-secondary-text sm:text-lg md:text-xl">
+          <p className="mt-4 font-rounded text-m-sub leading-normal text-secondary-text sm:mt-5 sm:text-lg sm:leading-relaxed md:text-xl">
             Every piece here is MDX, written with a small set of React components. These are the
             real ones, rendered live, with the line of MDX that produces each.
           </p>

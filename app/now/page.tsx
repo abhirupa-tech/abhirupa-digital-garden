@@ -47,7 +47,7 @@ export default async function NowPage() {
           <h1 className="mt-4 font-display text-section font-medium leading-[1.05] text-parchment">
             What I&rsquo;m doing now
           </h1>
-          <p className="mt-4 font-rounded text-m-sub leading-snug text-secondary-text sm:text-base md:text-lg">
+          <p className="mt-4 font-rounded text-m-sub leading-snug text-secondary-text sm:mt-5 sm:text-lg sm:leading-relaxed md:text-xl">
             A short, dated log of what I&rsquo;m working on, writing and thinking about,
             updated every month or two.
           </p>
@@ -104,8 +104,9 @@ export default async function NowPage() {
                   </div>
                   <h2 className="mt-3 font-display text-3xl font-medium leading-tight text-parchment md:text-4xl">{e.title}</h2>
                   {/* Body copy (paragraphs, list items, rewind notes) matches the intro
-                      line under the page heading: 15px on phones, 16px from sm, 18px from md. */}
-                  <div className="mt-6 [&_figure]:mx-0 md:[&_figure]:mx-0 [&_figure_img]:rounded-2xl [&_li]:text-m-sub [&_li]:leading-normal [&_p]:text-m-sub [&_p]:leading-normal sm:[&_li]:text-base sm:[&_p]:text-base md:[&_li]:text-lg md:[&_p]:text-lg">
+                      line under the page heading on phones (15px). Larger screens keep the
+                      article body style. */}
+                  <div className="mt-6 [&_figure]:mx-0 md:[&_figure]:mx-0 [&_figure_img]:rounded-2xl max-sm:[&_li]:text-m-sub max-sm:[&_li]:leading-normal max-sm:[&_p]:text-m-sub max-sm:[&_p]:leading-normal">
                     {e.content}
                   </div>
                 </div>

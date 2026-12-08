@@ -48,7 +48,7 @@ function HeroCard({ item }: { item: ContentEntry }) {
             )}
           </div>
           <h3 className="mt-3">
-            <AnimatedTitle className="t-card-title">
+            <AnimatedTitle className="t-home-title">
               {item.title}
             </AnimatedTitle>
           </h3>
@@ -81,7 +81,7 @@ function EntryRow({ item, index, delay }: { item: ContentEntry; index: number; d
           {String(index + 1).padStart(2, '0')}
         </motion.span>
         <span className="min-w-0 flex-1">
-          <AnimatedTitle className="t-card-title">
+          <AnimatedTitle className="t-home-title">
             {item.title}
           </AnimatedTitle>
           <span className="mt-1.5 flex items-center gap-2">

@@ -31,7 +31,7 @@ export function FieldNotesCards({ zone, entries }: { zone: Zone; entries: Conten
               // A fixed height (with the title and summary clamped to two lines
               // each) keeps every card the same size whatever its text length.
               // Border warms to rust on hover.
-              className="group flex h-[9.5rem] items-stretch overflow-hidden rounded-xl border border-black/[0.12] bg-[#fcfbf8]/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-highlight/60 hover:bg-white hover:shadow-sm dark:border-white/[0.08] dark:bg-white/[0.035] dark:hover:border-highlight/60 dark:hover:bg-white/[0.06]"
+              className="group flex min-h-[7.5rem] items-stretch sm:h-[9.5rem] sm:min-h-0 overflow-hidden rounded-xl border border-black/[0.12] bg-[#fcfbf8]/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-highlight/60 hover:bg-white hover:shadow-sm dark:border-white/[0.08] dark:bg-white/[0.035] dark:hover:border-highlight/60 dark:hover:bg-white/[0.06]"
             >
               {/* Left — the cover image, flush to the card edge. A near-square
                   width paired with the row-height stretch keeps it roughly 1:1. */}
@@ -49,18 +49,18 @@ export function FieldNotesCards({ zone, entries }: { zone: Zone; entries: Conten
               </div>
 
               {/* Right — the writing */}
-              <div className="flex min-w-0 flex-1 flex-col justify-center px-3 py-2 sm:px-4">
+              <div className="flex min-w-0 flex-1 flex-col justify-center px-3 py-3 sm:px-4 sm:py-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <TypeBadge type={entry.type} />
                   {entry.date && (
                     <time className="label text-parchment-faint">{formatDate(entry.date)}</time>
                   )}
                 </div>
-                <h3 className="mt-1.5 line-clamp-2 t-card-title text-parchment transition-colors duration-300 group-hover:text-highlight">
+                <h3 className="mt-1.5 t-home-title sm:line-clamp-2 text-parchment transition-colors duration-300 group-hover:text-highlight">
                   {entry.title}
                 </h3>
                 {entry.description && (
-                  <p className="mt-1.5 line-clamp-2 t-card-sub text-parchment/80">
+                  <p className="mt-1.5 line-clamp-2 hidden t-card-sub text-parchment/80 sm:block">
                     {entry.description}
                   </p>
                 )}

@@ -47,7 +47,7 @@ export function PracticeList({ zone, entries }: { zone: Zone; entries: ContentEn
                 {String(i + 1).padStart(2, '0')}
               </motion.span>
               <span className="flex-1">
-                <AnimatedTitle className="t-card-title">
+                <AnimatedTitle className="t-home-title">
                   {entry.title}
                 </AnimatedTitle>
                 <span className="mt-1.5 flex items-center gap-2">

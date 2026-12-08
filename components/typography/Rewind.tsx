@@ -34,7 +34,7 @@ export function RewindItem({
         <span className="mt-2 block font-display text-xl font-medium leading-snug text-parchment md:text-2xl">{title}</span>
         {/* Body copy arrives as MDX paragraphs; flatten their outer margins. */}
         {children && (
-          <div className="mt-2 font-rounded text-m-sub leading-normal text-secondary-text sm:text-base md:text-lg [&>p]:m-0 [&>p]:font-rounded [&>p]:text-[length:inherit] [&>p]:leading-[inherit] [&>p]:text-secondary-text">
+          <div className="mt-2 font-rounded text-m-sub leading-normal text-secondary-text sm:text-base sm:leading-relaxed [&>p]:m-0 [&>p]:font-rounded [&>p]:text-[length:inherit] [&>p]:leading-[inherit] [&>p]:text-secondary-text">
             {children}
           </div>
         )}

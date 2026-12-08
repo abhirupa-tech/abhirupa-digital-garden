@@ -142,7 +142,7 @@ export function DesignThinkingCollage({
                   />
                 </div>
 
-                <h3 className="mt-3 t-card-title text-parchment transition-colors duration-300 group-hover:text-highlight">
+                <h3 className="mt-3 t-home-title text-parchment transition-colors duration-300 group-hover:text-highlight">
                   {entry.title}
                 </h3>
               </a>
