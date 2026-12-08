@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { slidesReady, type Talk } from '@/lib/speaking';
 import { formatDate } from '@/lib/format';
 import { site } from '@/lib/site';
+import { LivePill, PhotoBackdrop } from './PhotoBackdrop';
 
 /*
  * The Speaking index, kept deliberately quiet: a single "next up" feature,
@@ -20,7 +21,7 @@ function pad(n: number) {
   return String(n).padStart(3, '0');
 }
 
-function ArrowUpRight({ className = '' }: { className?: string }) {
+export function ArrowUpRight({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
       <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
@@ -50,44 +51,34 @@ export function NextUp({ talk }: { talk: Talk }) {
   return (
     <Link
       href={`/speaking/${talk.id}/`}
-      className="group relative block overflow-hidden border-y border-hairline py-10 md:py-14"
+      className="group relative isolate block overflow-hidden rounded-[1.75rem] bg-[#1c1410] px-6 py-10 sm:px-10 md:py-14 lg:px-14"
     >
-      {/* Oversized event name, a watermark behind the title. */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-6 -right-4 hidden select-none whitespace-nowrap font-display text-[8rem] font-semibold uppercase leading-none tracking-[-0.03em] text-parchment/[0.035] lg:block"
-      >
-        {talk.event}
-      </span>
+      <PhotoBackdrop watermark={talk.event} />
 
-      <div className="relative flex items-center gap-3">
-        <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-highlight/60 motion-reduce:animate-none" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-highlight" />
-        </span>
-        <span className="label text-highlight">Next up</span>
-        <span className="font-rounded text-xs font-semibold uppercase tracking-[0.16em] text-parchment-muted">
+      <div className="flex flex-wrap items-center gap-3">
+        <LivePill>Next up</LivePill>
+        <span className="font-rounded text-xs font-semibold uppercase tracking-[0.16em] text-white/80">
           {talk.event} {talk.edition}
         </span>
       </div>
 
-      <h2 className="relative mt-5 max-w-4xl font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.01em] text-parchment transition-colors duration-300 group-hover:text-highlight sm:text-[2.6rem] lg:text-[3.2rem]">
+      <h2 className="mt-6 max-w-4xl font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.01em] text-[#fbf6f0] [text-wrap:balance] sm:text-[2.6rem] lg:text-[3.2rem]">
         {talk.title || 'Talk title coming soon'}
       </h2>
 
-      <div className="relative mt-8 flex flex-wrap items-end justify-between gap-6">
+      <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
         <dl className="flex flex-wrap gap-x-10 gap-y-4">
           {facts.map(([k, v]) => (
-            <div key={k}>
-              <dt className="font-rounded text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-parchment-faint">{k}</dt>
-              <dd className="mt-1 font-rounded text-sm font-semibold text-parchment">{v}</dd>
+            <div key={k} className="border-l border-white/25 pl-4">
+              <dt className="font-rounded text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white/70">{k}</dt>
+              <dd className="mt-1 font-rounded text-sm font-semibold text-white">{v}</dd>
             </div>
           ))}
         </dl>
-        <span className="inline-flex items-center gap-2 font-rounded text-sm font-semibold text-parchment">
+        <span className="inline-flex items-center gap-3 rounded-full bg-[#fbf6f0] py-2 pl-5 pr-2 font-rounded text-sm font-semibold text-[#1c1410] transition-colors duration-300 group-hover:bg-white">
           View session
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-hairline transition-colors duration-300 group-hover:border-highlight group-hover:bg-highlight group-hover:text-primary-bg">
-            <ArrowUpRight className="h-4 w-4" />
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#a83a12] text-white transition-transform duration-300 group-hover:rotate-45">
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
         </span>
       </div>
@@ -149,25 +140,33 @@ export function Agenda({ upcoming, past }: { upcoming: Talk[]; past: Talk[] }) {
       {rows.map(({ t, up }, i) => (
         <Row key={t.id} talk={t} n={i + 1} upcoming={up} />
       ))}
-      <li className="border-b border-hairline">
-        <a
-          href={`mailto:${site.email}?subject=Speaking%20invitation`}
-          className="group grid grid-cols-[2.75rem_1fr_auto] items-center gap-x-4 py-6 sm:grid-cols-[3.5rem_1fr_auto] sm:gap-x-6 md:py-7"
-        >
-          <span className="font-rounded text-xs font-semibold tabular-nums text-parchment-faint">{pad(rows.length + 1)}</span>
-          <span>
-            <span className="block font-display text-xl italic text-parchment-muted transition-colors duration-300 group-hover:text-highlight md:text-2xl">
-              Your stage next?
-            </span>
-            <span className="mt-1 block font-rounded text-sm text-parchment-faint">
-              Agentic interfaces, frontend performance and designing for AI.
-            </span>
-          </span>
-          <span className="font-rounded text-sm font-semibold text-parchment underline decoration-hairline underline-offset-4 transition-colors group-hover:decoration-highlight">
-            Invite me
-          </span>
-        </a>
-      </li>
     </ol>
+  );
+}
+
+/* ── Speaking requests ───────────────────────────────────────────────────── */
+
+/** A call to action, styled apart from the agenda so it doesn't read as a session. */
+export function InvitePanel() {
+  return (
+    <div className="flex flex-col gap-6 rounded-[1.75rem] bg-secondary-bg p-7 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+      <div className="max-w-xl">
+        <span className="label text-highlight">Speaking requests</span>
+        <p className="mt-3 font-display text-2xl font-medium text-parchment md:text-3xl">Want me at your event?</p>
+        <p className="mt-2 font-rounded text-base leading-relaxed text-secondary-text">
+          I talk about agentic interfaces, frontend performance and designing for AI, at conferences, meetups and
+          team sessions.
+        </p>
+      </div>
+      <a
+        href={`mailto:${site.email}?subject=Speaking%20invitation`}
+        className="group inline-flex shrink-0 items-center gap-3 self-start rounded-full bg-[#a83a12] py-2 pl-5 pr-2 font-rounded text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#8f3010] sm:self-auto"
+      >
+        Invite me to speak
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20">
+          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-px" />
+        </span>
+      </a>
+    </div>
   );
 }

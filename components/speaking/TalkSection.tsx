@@ -2,150 +2,109 @@ import type { ReactNode } from 'react';
 import { slidesReady, type Talk } from '@/lib/speaking';
 import { formatDate } from '@/lib/format';
 import { Reveal } from '@/components/motion/Reveal';
-import { Asterisk, Quarter } from './Shapes';
-import { ClampToFit } from './ClampToFit';
 import { DeckViewer } from './DeckViewer';
-import { talkWhen } from './TalkList';
+import { ArrowUpRight, talkWhen } from './TalkList';
+import { LivePill, PhotoBackdrop } from './PhotoBackdrop';
 
 /*
- * The Speaking page as a soft poster grid: pastel tiles of different sizes,
- * flat geometric shapes (asterisks, blobs, quarter and half discs) and one
- * desaturated conference photo in an arch. Everything reads through the
- * pastel-* tokens in globals.css, which dim (not invert) in dark mode, so the
- * page stays low-contrast in both themes.
+ * One talk's page, in the same quiet agenda style as the Speaking index:
+ *
+ *   hero     the conference photo under a dark scrim, title and key facts
+ *   01       the recording beside a short "about this talk"
+ *   02       the agenda: the proposal's points as numbered rows
+ *   03       materials: slides, source and demo as numbered ↗ rows,
+ *            then the on-page deck viewer when slides exist
+ *
+ * Everything outside the hero uses the theme tokens (parchment, hairline,
+ * highlight), so contrast follows light and dark mode.
  */
 
-const tile = 'relative overflow-hidden rounded-[1.75rem]';
+function pad(n: number) {
+  return String(n).padStart(3, '0');
+}
 
-/* ── Shared bits ─────────────────────────────────────────────────────────── */
+/** "Label: body" → ["Label", "body"], for proposal points written that way. */
+function splitPoint(p: string): [string, string] {
+  const i = p.indexOf(':');
+  if (i > 0 && i < 60) {
+    const body = p.slice(i + 1).trim();
+    return [p.slice(0, i).trim(), body.charAt(0).toUpperCase() + body.slice(1)];
+  }
+  return [p, ''];
+}
 
-function SectionHead({ n, kicker, title, children }: { n: ReactNode; kicker: string; title: ReactNode; children?: ReactNode }) {
+function SectionHead({ n, kicker, title, aside }: { n: string; kicker: string; title: string; aside?: ReactNode }) {
   return (
-    <div className="max-w-2xl">
-      <div className="flex items-center gap-3">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-pastel-peach font-rounded text-sm font-semibold text-pastel-ink dark:bg-[#f0e4da]/20">
-          {n}
+    <div className="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span className="font-rounded text-xs font-semibold uppercase tracking-[0.16em] text-parchment-faint">
+          {n} · <span className="text-highlight">{kicker}</span>
         </span>
-        <span className="label text-parchment-muted">{kicker}</span>
+        <h2 className="mt-3 font-display text-3xl font-medium text-parchment md:text-4xl">{title}</h2>
       </div>
-      <h3 className="mt-4 font-display text-3xl font-medium text-parchment md:text-4xl">{title}</h3>
-      {children && <p className="mt-3 t-feature-sub text-parchment-muted">{children}</p>}
+      {aside}
     </div>
   );
 }
 
-/** One value on phones (below sm), another from sm up. */
-function PhoneSwap({ phone, wide }: { phone: string; wide: string }) {
-  return (
-    <>
-      <span className="sm:hidden">{phone}</span>
-      <span className="hidden sm:inline">{wide}</span>
-    </>
-  );
-}
+/* ── Hero ────────────────────────────────────────────────────────────────── */
 
-function Arrow() {
-  return (
-    <svg viewBox="0 0 12 12" aria-hidden="true" className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-      <path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function Pill({ children, soon }: { children: ReactNode; soon?: boolean }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-bg/70 px-3 py-1 font-rounded text-xs font-medium text-pastel-ink">
-      {soon && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#e2956a] motion-reduce:animate-none" />}
-      {children}
-    </span>
-  );
-}
-
-/* ── The poster ──────────────────────────────────────────────────────────── */
-
-/**
- * The talk as a compact bento on a 12-column grid:
- *
- *   ┌──────── title over photo ────────┬─ date ─┬─ stage ─┐
- *   │                                  ├────────┴─────────┤
- *   │                                  │      topics      │
- *   └──────────────────────────────────┴──────────────────┘
- *
- * The conference photo sits behind the title under a dark gradient, so the
- * light text keeps its contrast whatever part of the photo it lands on.
- * Phones stack the title, then date and stage side by side, then topics.
- */
-function Poster({ talk }: { talk: Talk }) {
-  const d = talk.date ? new Date(`${talk.date}T00:00:00`) : null;
-  const day = d ? d.getDate() : 'TBA';
-  const month = d ? d.toLocaleDateString('en-US', { month: 'long' }) : talk.dateLabel || '';
+function Hero({ talk, upcoming }: { talk: Talk; upcoming: boolean }) {
+  const facts: [string, string][] = [
+    ['Date', talkWhen(talk)],
+    ['Time', talk.time || 'TBA'],
+    ['Where', [talk.location, talk.stage].filter(Boolean).join(' · ') || 'TBA'],
+    ['Format', talk.format || 'Talk'],
+  ];
+  const link =
+    'group inline-flex items-center gap-1.5 rounded-full border border-white/30 px-4 py-2 font-rounded text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-[#1c1410]';
 
   return (
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-12 lg:grid-rows-[repeat(2,minmax(9.5rem,auto))]">
-      {/* Title over the conference photo */}
-      <div className={`${tile} col-span-2 flex min-h-[19rem] flex-col justify-end bg-[#f3ece2] p-6 sm:p-8 lg:col-span-8 lg:row-span-2 dark:bg-[#1c1714]`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/speaking/conference.jpg"
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover grayscale"
-        />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#f6efe4] via-[#f6efe4]/85 to-[#f6efe4]/45 dark:from-black/90 dark:via-black/70 dark:to-black/45" />
-        <div className="relative">
-          <p className="font-rounded text-xs font-semibold uppercase tracking-[0.16em] text-[#3a2a20]/75 dark:text-white/75">
-            {talk.event} · {talk.edition}
-          </p>
-          <h2 className="mt-3 max-w-2xl font-display text-[1.85rem] font-medium leading-[1.08] text-[#2b1f17] sm:text-[2.3rem] xl:text-[2.6rem] dark:text-[#fbf6f0]">
-            {talk.title || 'Talk title coming soon'}
-          </h2>
-          <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-            {[
-              ['Date', talkWhen(talk)],
-              ['Time', talk.time || 'TBA'],
-              ['Format', talk.format || 'Talk'],
-            ].map(([k, v]) => (
-              <div key={k}>
-                <dt className="font-rounded text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[#3a2a20]/60 dark:text-white/60">{k}</dt>
-                <dd className="mt-1 font-rounded text-sm font-semibold uppercase tracking-wide text-[#2b1f17] dark:text-[#fbf6f0]">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <span className="sr-only">Background photo by Kevin Gonzalez on Unsplash</span>
-      </div>
+    <header className="group relative isolate overflow-hidden rounded-[1.75rem] bg-[#1c1410] px-6 py-10 sm:px-10 md:py-14 lg:px-14">
+      <PhotoBackdrop watermark={talk.event} />
 
-      {/* Date */}
-      <div className={`${tile} flex flex-col justify-between bg-pastel-peach p-5 lg:col-span-2`}>
-        <span className="font-rounded text-xs font-semibold uppercase tracking-[0.16em] text-pastel-ink/70">
-          {d ? d.getFullYear() : 'Session date'}
-        </span>
-        <span className="mt-4">
-          <span className="block font-display text-5xl leading-none text-pastel-ink">{day}</span>
-          <span className="mt-1 block font-rounded text-xs font-semibold uppercase tracking-[0.16em] text-pastel-ink/80">{month}</span>
+      <div className="flex flex-wrap items-center gap-3">
+        {upcoming && <LivePill>Upcoming</LivePill>}
+        <span className="font-rounded text-xs font-semibold uppercase tracking-[0.16em] text-white/80">
+          {talk.event} {talk.edition}
         </span>
       </div>
 
-      {/* Stage */}
-      <div className={`${tile} flex flex-col justify-between bg-pastel-beige p-5 lg:col-span-2`}>
-        <Asterisk className="h-8 w-8 text-pastel-coral dark:text-[#f2bba5]" />
-        <span className="mt-4">
-          <span className="block font-rounded text-xs font-semibold uppercase tracking-[0.16em] text-pastel-ink/70">Where</span>
-          <span className="mt-1 block font-display text-2xl text-pastel-ink">{talk.stage || talk.location || 'Stage TBA'}</span>
-        </span>
-      </div>
+      <h1 className="mt-6 max-w-4xl font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.01em] text-[#fbf6f0] [text-wrap:balance] sm:text-[2.6rem] lg:text-[3.4rem]">
+        {talk.title || 'Talk title coming soon'}
+      </h1>
 
-      {/* Topics */}
-      <div className={`${tile} col-span-2 flex flex-col justify-between bg-pastel-rose p-5 lg:col-span-4`}>
-        <span className="font-rounded text-xs font-semibold uppercase tracking-[0.16em] text-pastel-ink/70">Topics</span>
-        <ul className="mt-4 flex flex-wrap gap-2">
+      <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
+        {facts.map(([k, v]) => (
+          <div key={k} className="border-l border-white/25 pl-4">
+            <dt className="font-rounded text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white/70">{k}</dt>
+            <dd className="mt-1 font-rounded text-sm font-semibold text-white">{v}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
+        <ul className="flex flex-wrap gap-2" aria-label="Topics">
           {talk.topics.map((t) => (
-            <li key={t}>
-              <Pill>{t}</Pill>
+            <li key={t} className="rounded-full bg-white/10 px-3 py-1 font-rounded text-xs font-medium text-white/90 backdrop-blur-sm">
+              {t}
             </li>
           ))}
         </ul>
+        <div className="flex flex-wrap gap-2">
+          {talk.sessionUrl && (
+            <a href={talk.sessionUrl} target="_blank" rel="noopener noreferrer" className={link}>
+              Session page <ArrowUpRight className="h-3 w-3" />
+            </a>
+          )}
+          {talk.eventUrl && (
+            <a href={talk.eventUrl} target="_blank" rel="noopener noreferrer" className={link}>
+              Speaker page <ArrowUpRight className="h-3 w-3" />
+            </a>
+          )}
+        </div>
       </div>
-    </div>
+    </header>
   );
 }
 
@@ -154,7 +113,7 @@ function Poster({ talk }: { talk: Talk }) {
 function VideoStage({ talk }: { talk: Talk }) {
   if (talk.youtubeId) {
     return (
-      <div className="aspect-video overflow-hidden rounded-2xl">
+      <div className="aspect-video overflow-hidden rounded-[1.25rem] bg-black">
         <iframe
           className="h-full w-full"
           src={`https://www.youtube-nocookie.com/embed/${talk.youtubeId}`}
@@ -167,235 +126,171 @@ function VideoStage({ talk }: { talk: Talk }) {
     );
   }
 
+  const when = talk.date ? formatDate(talk.date) : 'the conference';
   return (
-    // A plain slate-grey to dark-brown screen, the same in both themes.
-    <figure className="relative aspect-video overflow-hidden rounded-2xl bg-gradient-to-br from-[#5e4130] to-[#2e2019]">
-
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-center">
-        <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-pastel-cream text-pastel-ink dark:bg-[#f0e4da]/25">
-          <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-pastel-cream/60 [animation-duration:2.8s] motion-reduce:animate-none dark:bg-[#f0e4da]/15" />
-          <svg viewBox="0 0 24 24" aria-hidden="true" className="relative ml-1 h-6 w-6" fill="currentColor">
+    <figure className="relative flex aspect-video flex-col justify-between overflow-hidden rounded-[1.25rem] bg-[#140d09] p-5 sm:p-6">
+      <div aria-hidden="true" className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#d1480f]/20 blur-3xl" />
+      <div className="relative flex min-w-0 items-center gap-2">
+        <span className="shrink-0 rounded bg-white/10 px-2 py-0.5 font-rounded text-[0.65rem] font-bold uppercase tracking-[0.16em] text-white/80">
+          Recording
+        </span>
+        <span className="min-w-0 truncate font-display text-sm text-white/80">{talk.title}</span>
+      </div>
+      <div className="relative flex flex-col items-center gap-3 text-center">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#fbf6f0] text-[#1c1410]">
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="ml-1 h-6 w-6" fill="currentColor">
             <path d="M8 5.5v13l10.5-6.5L8 5.5Z" />
           </svg>
         </span>
-        <figcaption className="px-6">
-          <span className="block font-display text-xl text-[#f3ece4] sm:text-2xl">Recording coming soon</span>
-          <span className="mt-1 block font-rounded text-sm text-[#f3ece4]/75">
-            The talk goes up on YouTube after {talk.date ? formatDate(talk.date) : 'the conference'}.
-          </span>
+        <figcaption>
+          <span className="block font-display text-xl text-[#fbf6f0] sm:text-2xl">Recording coming soon</span>
+          <span className="mt-1 block font-rounded text-sm text-white/75">It goes up on YouTube after {when}.</span>
         </figcaption>
+      </div>
+      {/* A player bar, at rest. */}
+      <div aria-hidden="true" className="relative flex items-center gap-3">
+        <span className="h-1 flex-1 rounded-full bg-white/15">
+          <span className="block h-full w-[12%] rounded-full bg-[#d1480f]" />
+        </span>
+        <span className="font-rounded text-[0.7rem] tabular-nums text-white/60">0:00</span>
       </div>
     </figure>
   );
 }
 
-/** "Session page" and "Speaker page" links: in the proposal card, or under the video on phones. */
-function TalkLinks({ talk, tone = 'page' }: { talk: Talk; tone?: 'card' | 'page' }) {
-  const cls = `group inline-flex items-center gap-1.5 font-rounded text-sm font-semibold underline underline-offset-4 ${
-    tone === 'card'
-      ? 'text-pastel-ink decoration-pastel-ink/25 hover:decoration-pastel-ink'
-      : 'text-parchment decoration-parchment/25 hover:decoration-parchment'
-  }`;
+function TheTalk({ talk, intro }: { talk: Talk; intro: string }) {
   return (
-    <>
-      {talk.sessionUrl && (
-        <a href={talk.sessionUrl} target="_blank" rel="noopener noreferrer" className={cls}>
-          Session page <Arrow />
-        </a>
-      )}
-      <a href={talk.eventUrl} target="_blank" rel="noopener noreferrer" className={cls}>
-        Speaker page <Arrow />
-      </a>
-    </>
-  );
-}
-
-function TheTalk({ talk }: { talk: Talk }) {
-  return (
-    <section className="pt-20 md:pt-28">
+    <section className="pt-16 md:pt-24">
       <Reveal>
-        {/* Phones hide the proposal card, so the heading only promises the video there. */}
-        <SectionHead
-          n={<PhoneSwap phone="02" wide="01" />}
-          kicker="The talk"
-          title={
-            <>
-              <span className="sm:hidden">Watch the talk</span>
-              <span className="hidden sm:inline">Watch it, or read the proposal</span>
-            </>
-          }
-        >
-          The full session recording<span className="hidden sm:inline">, and the proposal it started from</span>.
-        </SectionHead>
+        <SectionHead n="01" kicker="The talk" title="Watch the session" />
       </Reveal>
-
-      <div className="mt-10 grid gap-3 lg:grid-cols-12">
-        <Reveal className="lg:col-span-7">
-          <div className={`${tile} bg-pastel-beige p-3 sm:p-4`}>
-            <VideoStage talk={talk} />
-          </div>
-          {/* Phones: no proposal card, but keep its two links under the video. */}
-          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 px-1 sm:hidden">
-            <TalkLinks talk={talk} />
-          </div>
+      <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <Reveal className="min-w-0 lg:col-span-8">
+          <VideoStage talk={talk} />
         </Reveal>
-
-        {/* Hidden on phones. On lg the proposal is taken out of flow so the
-            video sets the row height; the text clamps with "…" to fit. */}
-        <Reveal delay={0.08} className="relative hidden sm:block lg:col-span-5">
-          <article className={`${tile} flex flex-col bg-pastel-cream p-7 sm:p-9 lg:absolute lg:inset-0`}>
-            <Quarter corner="bl" className="pointer-events-none absolute -right-2 -top-2 w-24 bg-pastel-peach dark:bg-[#f0e4da]/15" />
-            <p className="relative font-rounded text-xs font-semibold uppercase tracking-[0.16em] text-pastel-ink/70">The proposal</p>
-            {talk.abstract ? (
-              <ClampToFit className="relative mt-5 flex-1" innerClassName="space-y-4 font-body text-lg leading-relaxed text-pastel-ink/85">
-                {talk.abstract.split(/\n\s*\n/).map((para) => (
-                  <p key={para.slice(0, 32)}>{para.trim()}</p>
-                ))}
-              </ClampToFit>
+        <Reveal delay={0.08} className="min-w-0 lg:col-span-4">
+          <div className="border-t border-hairline pt-5 lg:border-t-0 lg:pt-0">
+            <span className="font-rounded text-xs font-semibold uppercase tracking-[0.16em] text-parchment-faint">
+              About this talk
+            </span>
+            {intro ? (
+              <p className="mt-4 font-body text-lg leading-relaxed text-secondary-text">{intro}</p>
             ) : (
-              <div className="mt-5 space-y-2" aria-label="Proposal coming soon">
-                {[100, 92, 96, 70].map((w) => (
-                  <span key={w} className="block h-3 rounded-full bg-pastel-rose dark:bg-[#f0e4da]/15" style={{ width: `${w}%` }} />
-                ))}
-              </div>
+              <p className="mt-4 font-body text-lg leading-relaxed text-parchment-faint">The abstract is on its way.</p>
             )}
-
-            <div className="mt-6 flex shrink-0 flex-wrap gap-x-6 gap-y-2 border-t border-pastel-ink/10 pt-5">
-              <TalkLinks talk={talk} tone="card" />
-            </div>
-          </article>
+          </div>
         </Reveal>
       </div>
     </section>
   );
 }
 
-/* ── 02 · Deck, code and demo ───────────────────────────────────────────── */
+/* ── 02 · Agenda ─────────────────────────────────────────────────────────── */
 
-/*
- * Spot-icon rows: a soft tinted pill, a small flat illustration hanging off
- * its left edge, title and subtext, and a round arrow button. Demo and code
- * share a row; the deck sits below. A link once its URL is set, otherwise a
- * quiet "soon" chip in place of the arrow.
- */
-
-function DemoSpot() {
+function Agenda({ points }: { points: string[] }) {
   return (
-    <svg viewBox="0 0 72 64" aria-hidden="true" className="h-full w-full">
-      <rect x="10" y="14" width="54" height="40" rx="7" fill="#1f1611" />
-      <rect x="6" y="10" width="54" height="40" rx="7" fill="#3a2a20" />
-      <circle cx="14" cy="18" r="2" fill="#f2bba5" />
-      <circle cx="20" cy="18" r="2" fill="#f4d4bc" />
-      <circle cx="26" cy="18" r="2" fill="#e8e2d3" />
-      <path d="M28 27v14l12-7-12-7Z" fill="#f4d4bc" />
-    </svg>
+    <section className="pt-16 md:pt-24">
+      <Reveal>
+        <SectionHead n="02" kicker="Agenda" title="What it covers" />
+      </Reveal>
+      <Reveal delay={0.06}>
+        <ol className="mt-8 border-t border-hairline">
+          {points.map((p, i) => {
+            const [head, body] = splitPoint(p);
+            return (
+              <li key={p.slice(0, 32)} className="grid grid-cols-[2.75rem_1fr] gap-x-4 border-b border-hairline py-6 sm:grid-cols-[3.5rem_1fr] sm:gap-x-6">
+                <span className="pt-1.5 font-rounded text-xs font-semibold tabular-nums text-parchment-faint">{pad(i + 1)}</span>
+                <span>
+                  <span className="block font-display text-xl font-medium leading-snug text-parchment md:text-2xl">{head}</span>
+                  {body && <span className="mt-2 block max-w-3xl font-rounded text-base leading-relaxed text-secondary-text">{body}</span>}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      </Reveal>
+    </section>
   );
 }
 
-function CodeSpot() {
-  return (
-    <svg viewBox="0 0 72 64" aria-hidden="true" className="h-full w-full">
-      <path d="M8 16a5 5 0 0 1 5-5h12l5 5h24a5 5 0 0 1 5 5v4H8v-9Z" fill="#a85f3a" />
-      <rect x="10" y="22" width="54" height="34" rx="6" fill="#7d4129" />
-      <rect x="6" y="20" width="54" height="34" rx="6" fill="#c77a4e" />
-      <path d="M27 31l-6 6 6 6M39 31l6 6-6 6" fill="none" stroke="#fbeee2" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+/* ── 03 · Materials ──────────────────────────────────────────────────────── */
 
-function DeckSpot() {
-  return (
-    <svg viewBox="0 0 72 64" aria-hidden="true" className="h-full w-full">
-      <rect x="16" y="6" width="48" height="34" rx="5" fill="#d9c2a3" transform="rotate(8 40 23)" />
-      <rect x="10" y="16" width="50" height="36" rx="5" fill="#8c6a4a" />
-      <rect x="6" y="13" width="50" height="36" rx="5" fill="#f3e3cc" />
-      <rect x="14" y="34" width="6" height="9" rx="1.5" fill="#d9774f" />
-      <rect x="24" y="28" width="6" height="15" rx="1.5" fill="#d9774f" />
-      <rect x="34" y="22" width="6" height="21" rx="1.5" fill="#d9774f" />
-      <rect x="44" y="20" width="4" height="3" rx="1.5" fill="#3a2a20" />
-    </svg>
-  );
-}
-
-function SpotCard({
-  href,
-  icon,
-  title,
-  subtitle,
-  tone,
-  soon,
-}: {
-  href?: string;
-  icon: ReactNode;
-  title: string;
-  subtitle: string;
-  tone: string;
-  soon?: string;
-}) {
-  const body = (
+function MaterialRow({ n, title, detail, href, soon }: { n: number; title: string; detail: string; href?: string; soon: string }) {
+  const inner = (
     <>
-      <span className="pointer-events-none absolute -left-5 top-1/2 h-16 w-[4.5rem] -translate-y-1/2 transition-transform duration-300 group-hover:-rotate-6 sm:h-[4.5rem] sm:w-20">
-        {icon}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block truncate font-rounded text-base font-bold leading-snug text-pastel-ink sm:text-lg">{title}</span>
-        <span className="mt-0.5 block font-rounded text-sm leading-snug text-pastel-ink/65">{subtitle}</span>
+      <span className="font-rounded text-xs font-semibold tabular-nums text-parchment-faint">{pad(n)}</span>
+      <span className="min-w-0">
+        <span
+          className={`block font-display text-xl font-medium leading-snug md:text-2xl ${
+            href ? 'text-parchment transition-colors duration-300 group-hover:text-highlight' : 'text-parchment-muted'
+          }`}
+        >
+          {title}
+        </span>
+        <span className="mt-1 block truncate font-rounded text-sm text-parchment-muted">{detail}</span>
       </span>
       {href ? (
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-bg text-pastel-ink transition-transform duration-300 group-hover:translate-x-0.5 dark:bg-[#f0e4da]/15">
-          <svg viewBox="0 0 16 16" aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M3 8h10M9 4l4 4-4 4" />
-          </svg>
+        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline text-parchment transition-colors duration-300 group-hover:border-highlight group-hover:bg-highlight group-hover:text-primary-bg">
+          <ArrowUpRight className="h-3.5 w-3.5" />
         </span>
       ) : (
-        <span className="shrink-0 rounded-full border border-dashed border-pastel-ink/30 px-3 py-1 font-rounded text-xs font-medium text-pastel-ink/70">
-          <span className="sm:hidden">Soon</span>
-          <span className="hidden sm:inline">{soon || 'Soon'}</span>
-        </span>
+        <span className="font-rounded text-xs font-medium uppercase tracking-[0.12em] text-parchment-faint">{soon}</span>
       )}
     </>
   );
-  const cls = `group relative ml-5 flex min-h-24 items-center gap-4 rounded-[1.75rem] py-5 pl-[4.25rem] pr-5 sm:pl-20 ${tone}`;
-  return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
-      {body}
-    </a>
-  ) : (
-    <div className={cls}>{body}</div>
+  const cls = 'group grid grid-cols-[2.75rem_1fr_auto] items-center gap-x-4 py-6 sm:grid-cols-[3.5rem_1fr_auto] sm:gap-x-6';
+  return (
+    <li className="border-b border-hairline">
+      {href ? (
+        <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+          {inner}
+        </a>
+      ) : (
+        <div className={cls}>{inner}</div>
+      )}
+    </li>
   );
 }
 
-function DeckAndCode({ talk }: { talk: Talk }) {
+function Materials({ talk, n }: { talk: Talk; n: string }) {
   const repo = talk.repos.find((r) => r.href && r.kind !== 'demo');
   const demo = talk.repos.find((r) => r.href && r.kind === 'demo');
+  const ready = slidesReady(talk);
+  const soon = talk.date ? `After ${formatDate(talk.date)}` : 'After the talk';
+
   return (
-    <section className="pt-16 md:pt-20">
+    <section className="pt-16 md:pt-24">
       <Reveal>
-        <SectionHead n={<PhoneSwap phone="01" wide="02" />} kicker="Deck, code and demo" title="Slides, source and demo" />
+        <SectionHead n={n} kicker="Materials" title="Slides, source and demo" />
       </Reveal>
       <Reveal delay={0.06}>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          <SpotCard
-            href={demo?.href}
-            icon={<DemoSpot />}
-            title={demo ? `${demo.name} live demo` : 'Live demo'}
-            subtitle={demo ? 'Replay an LLM stream, three ways' : 'Goes live after the talk'}
-            tone="bg-pastel-beige"
-            soon="After the talk"
+        <ol className="mt-8 border-t border-hairline">
+          <MaterialRow
+            n={1}
+            title="Slide deck"
+            detail={ready ? 'Every slide, as a PDF' : 'The full deck, diagrams included'}
+            href={ready ? talk.slidesUrl : undefined}
+            soon={soon}
           />
-          <SpotCard
-            href={repo?.href}
-            icon={<CodeSpot />}
+          <MaterialRow
+            n={2}
             title="Source on GitHub"
-            subtitle={repo ? repo.href.replace(/^https?:\/\/github\.com\//, '') : 'Goes public after the talk'}
-            tone="bg-pastel-rose"
-            soon="After the talk"
+            detail={repo ? repo.href.replace(/^https?:\/\/github\.com\//, '') : 'The code behind every demo'}
+            href={repo?.href}
+            soon={soon}
           />
-        </div>
+          <MaterialRow
+            n={3}
+            title={demo ? `${demo.name} live demo` : 'Live demo'}
+            detail={demo?.description || 'A hosted demo you can try in the browser'}
+            href={demo?.href}
+            soon={soon}
+          />
+        </ol>
       </Reveal>
-      <Reveal delay={0.12}>
-        <div className="mt-4">
-          {talk.slideImages && talk.slidesUrl ? (
+      {talk.slideImages && talk.slidesUrl && (
+        <Reveal delay={0.1}>
+          <div className="mt-10">
             <DeckViewer
               title={talk.title || `${talk.event} slides`}
               pdfHref={talk.slidesUrl}
@@ -403,20 +298,11 @@ function DeckAndCode({ talk }: { talk: Talk }) {
               dir={talk.slideImages.dir}
               count={talk.slideImages.count}
               availableAt={talk.slidesAvailableAt}
-              openAtBuild={slidesReady(talk)}
+              openAtBuild={ready}
             />
-          ) : (
-            <SpotCard
-              href={talk.slidesUrl || undefined}
-              icon={<DeckSpot />}
-              title="Slide deck"
-              subtitle="Every slide, diagrams and benchmarks included"
-              tone="bg-pastel-peach"
-              soon={talk.date ? `Uploads ${formatDate(talk.date)}` : 'After the talk'}
-            />
-          )}
-        </div>
-      </Reveal>
+          </div>
+        </Reveal>
+      )}
     </section>
   );
 }
@@ -424,21 +310,21 @@ function DeckAndCode({ talk }: { talk: Talk }) {
 /* ── One talk ────────────────────────────────────────────────────────────── */
 
 export function TalkSection({ talk }: { talk: Talk }) {
+  const today = new Date().toISOString().slice(0, 10);
+  const upcoming = !talk.date || talk.date >= today;
+  const [intro = '', ...points] = talk.abstract
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
   return (
-    <section id={talk.id} className="scroll-mt-24">
+    <article id={talk.id} className="scroll-mt-24">
       <Reveal>
-        <Poster talk={talk} />
+        <Hero talk={talk} upcoming={upcoming} />
       </Reveal>
-      {/* Phones: slides and source first, the recording after. sm and up keep
-          the talk first. Section numbers swap with the order (PhoneSwap). */}
-      <div className="flex flex-col">
-        <div className="order-2 sm:order-1">
-          <TheTalk talk={talk} />
-        </div>
-        <div className="order-1 sm:order-2">
-          <DeckAndCode talk={talk} />
-        </div>
-      </div>
-    </section>
+      <TheTalk talk={talk} intro={intro} />
+      {points.length > 0 && <Agenda points={points} />}
+      <Materials talk={talk} n={points.length > 0 ? '03' : '02'} />
+    </article>
   );
 }

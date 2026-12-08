@@ -3,7 +3,7 @@ import { site } from '@/lib/site';
 import { splitTalks } from '@/lib/speaking';
 import { Footer } from '@/components/Footer';
 import { Reveal } from '@/components/motion/Reveal';
-import { Agenda, NextUp } from '@/components/speaking/TalkList';
+import { Agenda, InvitePanel, NextUp } from '@/components/speaking/TalkList';
 
 const DESCRIPTION =
   'Talks by Abhirupa Mitra on agentic AI interfaces and frontend performance: recordings, slide decks and the code behind each session.';
@@ -76,6 +76,10 @@ export default function SpeakingPage() {
               <Agenda upcoming={upcoming} past={past} />
             </Reveal>
           </section>
+
+          <Reveal className="mt-16 md:mt-20">
+            <InvitePanel />
+          </Reveal>
         </div>
       </main>
       <Footer />
