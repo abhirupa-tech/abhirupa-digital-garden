@@ -7,8 +7,8 @@ const DEFAULT_TONE = 'bg-[#f2cfb8] text-[#3a1d12] dark:bg-[#7a3b24] dark:text-[#
  * The Writing index card on phones. Every piece gets the same two-part block,
  * whatever its format, so the list reads as one even column:
  *
- *   image section   the cover at 16:9; pieces without one get a tinted panel
- *                   with their format set large, in the same 16:9 box
+ *   image section   the cover at 2:1; pieces without one get a tinted panel
+ *                   with their format set large, in the same 2:1 box
  *   header section  date · format, title, a two-line description, then
  *                   read time and section
  *
@@ -22,7 +22,7 @@ export function BlockCardMobile({ item, tone = DEFAULT_TONE }: { item: WritingIt
       href={item.href}
       className="group flex flex-col overflow-hidden rounded-[14px] bg-secondary-bg shadow-[0px_1px_3px_rgba(0,0,0,0.15)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
     >
-      <div className={`relative aspect-[16/9] overflow-hidden ${item.cover ? 'bg-tertiary-bg' : tone || DEFAULT_TONE}`}>
+      <div className={`relative aspect-[2/1] overflow-hidden ${item.cover ? 'bg-tertiary-bg' : tone || DEFAULT_TONE}`}>
         {item.cover ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
