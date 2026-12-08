@@ -6,6 +6,8 @@ import { Reveal } from '../motion/Reveal';
 import { TypeBadge } from '../TypeBadge';
 import { SectionHeader } from './SectionHeader';
 import { ViewAllLink } from './ViewAllLink';
+import { FieldNotesSwipe } from './FieldNotesSwipe';
+import { toWritingItem } from '@/lib/writing';
 
 /**
  * Field Notes as a column of split cards: one piece per row, the cover image
@@ -21,7 +23,13 @@ export function FieldNotesCards({ zone, entries }: { zone: Zone; entries: Conten
     <div>
       <SectionHeader zone={zone} from="right" />
 
-      <div className="mt-9 space-y-5">
+      {/* Phones: an endless swipeable row of photo cards. */}
+      <div className="mt-8 sm:hidden">
+        <FieldNotesSwipe items={items.map(toWritingItem)} />
+      </div>
+
+      {/* sm and up: the split cards. */}
+      <div className="mt-9 hidden space-y-5 sm:block">
         {items.map((entry, i) => (
           <Reveal from="right" delay={0.08 * i} key={entry.slug} as="article">
             <a
