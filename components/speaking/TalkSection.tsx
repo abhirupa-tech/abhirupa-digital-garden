@@ -10,9 +10,8 @@ import { LivePill, PhotoBackdrop } from './PhotoBackdrop';
  * One talk's page, in the same quiet agenda style as the Speaking index:
  *
  *   hero     the conference photo under a dark scrim, title and key facts
- *   01       the recording beside a short "about this talk"
- *   02       the agenda: the proposal's points as numbered rows
- *   03       materials: slides, source and demo as numbered ↗ rows,
+ *   01       the recording beside the abstract
+ *   02       materials: slides, source and demo as numbered ↗ rows,
  *            then the on-page deck viewer when slides exist
  *
  * Everything outside the hero uses the theme tokens (parchment, hairline,
@@ -21,16 +20,6 @@ import { LivePill, PhotoBackdrop } from './PhotoBackdrop';
 
 function pad(n: number) {
   return String(n).padStart(3, '0');
-}
-
-/** "Label: body" → ["Label", "body"], for proposal points written that way. */
-function splitPoint(p: string): [string, string] {
-  const i = p.indexOf(':');
-  if (i > 0 && i < 60) {
-    const body = p.slice(i + 1).trim();
-    return [p.slice(0, i).trim(), body.charAt(0).toUpperCase() + body.slice(1)];
-  }
-  return [p, ''];
 }
 
 function SectionHead({ n, kicker, title, aside }: { n: string; kicker: string; title: string; aside?: ReactNode }) {
@@ -158,7 +147,7 @@ function VideoStage({ talk }: { talk: Talk }) {
   );
 }
 
-function TheTalk({ talk, intro }: { talk: Talk; intro: string }) {
+function TheTalk({ talk, paragraphs }: { talk: Talk; paragraphs: string[] }) {
   return (
     <section className="pt-16 md:pt-24">
       <Reveal>
@@ -173,8 +162,12 @@ function TheTalk({ talk, intro }: { talk: Talk; intro: string }) {
             <span className="font-rounded text-xs font-semibold uppercase tracking-[0.16em] text-parchment-faint">
               About this talk
             </span>
-            {intro ? (
-              <p className="mt-4 font-body text-lg leading-relaxed text-secondary-text">{intro}</p>
+            {paragraphs.length > 0 ? (
+              <div className="mt-4 space-y-4 font-body text-lg leading-relaxed text-secondary-text">
+                {paragraphs.map((p) => (
+                  <p key={p.slice(0, 32)}>{p}</p>
+                ))}
+              </div>
             ) : (
               <p className="mt-4 font-body text-lg leading-relaxed text-parchment-faint">The abstract is on its way.</p>
             )}
@@ -185,35 +178,7 @@ function TheTalk({ talk, intro }: { talk: Talk; intro: string }) {
   );
 }
 
-/* ── 02 · Agenda ─────────────────────────────────────────────────────────── */
-
-function Agenda({ points }: { points: string[] }) {
-  return (
-    <section className="pt-16 md:pt-24">
-      <Reveal>
-        <SectionHead n="02" kicker="Agenda" title="What it covers" />
-      </Reveal>
-      <Reveal delay={0.06}>
-        <ol className="mt-8 border-t border-hairline">
-          {points.map((p, i) => {
-            const [head, body] = splitPoint(p);
-            return (
-              <li key={p.slice(0, 32)} className="grid grid-cols-[2.75rem_1fr] gap-x-4 border-b border-hairline py-6 sm:grid-cols-[3.5rem_1fr] sm:gap-x-6">
-                <span className="pt-1.5 font-rounded text-xs font-semibold tabular-nums text-parchment-faint">{pad(i + 1)}</span>
-                <span>
-                  <span className="block font-display text-xl font-medium leading-snug text-parchment md:text-2xl">{head}</span>
-                  {body && <span className="mt-2 block max-w-3xl font-rounded text-base leading-relaxed text-secondary-text">{body}</span>}
-                </span>
-              </li>
-            );
-          })}
-        </ol>
-      </Reveal>
-    </section>
-  );
-}
-
-/* ── 03 · Materials ──────────────────────────────────────────────────────── */
+/* ── 02 · Materials ──────────────────────────────────────────────────────── */
 
 function MaterialRow({ n, title, detail, href, soon }: { n: number; title: string; detail: string; href?: string; soon: string }) {
   const inner = (
@@ -312,7 +277,7 @@ function Materials({ talk, n }: { talk: Talk; n: string }) {
 export function TalkSection({ talk }: { talk: Talk }) {
   const today = new Date().toISOString().slice(0, 10);
   const upcoming = !talk.date || talk.date >= today;
-  const [intro = '', ...points] = talk.abstract
+  const paragraphs = talk.abstract
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean);
@@ -322,9 +287,8 @@ export function TalkSection({ talk }: { talk: Talk }) {
       <Reveal>
         <Hero talk={talk} upcoming={upcoming} />
       </Reveal>
-      <TheTalk talk={talk} intro={intro} />
-      {points.length > 0 && <Agenda points={points} />}
-      <Materials talk={talk} n={points.length > 0 ? '03' : '02'} />
+      <TheTalk talk={talk} paragraphs={paragraphs} />
+      <Materials talk={talk} n="02" />
     </article>
   );
 }

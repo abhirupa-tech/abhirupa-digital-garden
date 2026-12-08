@@ -15,8 +15,9 @@ import { CodeBlock } from './CodeBlock';
 import { Callout } from './Callout';
 import { LinkCard } from './LinkCard';
 import { Stat, StatRow } from './Stat';
+import { Rewind, RewindItem } from './Rewind';
 
-export { Heading, Subtitle, Paragraph, Bold, Italic, Quote, Figure, AudioNote, Subnote, Citation, Tag, TagList, Link, UnorderedList, OrderedList, ListItem, CodeBlock, Callout, LinkCard, Stat, StatRow };
+export { Heading, Subtitle, Paragraph, Bold, Italic, Quote, Figure, AudioNote, Subnote, Citation, Tag, TagList, Link, UnorderedList, OrderedList, ListItem, CodeBlock, Callout, LinkCard, Stat, StatRow, Rewind, RewindItem };
 
 /**
  * The MDX component map: standard markdown syntax (`**bold**`, `# heading`,
@@ -51,4 +52,6 @@ export const typographyComponents: MDXComponents = {
   LinkCard,
   Stat,
   StatRow,
+  Rewind,
+  RewindItem,
 };

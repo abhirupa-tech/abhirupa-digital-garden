@@ -13,7 +13,7 @@ type CloudinaryOptions = {
  * MDX content with plain image links keeps working.
  */
 export function cloudinaryUrl(src: string, { width }: CloudinaryOptions = {}): string {
-  if (!src || /^https?:\/\//.test(src)) return src;
+  if (!src || /^(https?:\/\/|\/)/.test(src)) return src;
   if (!CLOUD_NAME) return src;
 
   const transforms = ['f_auto', 'q_auto', width && `w_${width}`].filter(Boolean).join(',');
