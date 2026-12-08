@@ -30,11 +30,11 @@ export function RewindItem({
     <li className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-hairline py-6 sm:grid-cols-[3rem_1fr] sm:gap-x-6">
       <span className="pt-1 font-rounded text-xs font-semibold tabular-nums text-parchment-faint">{n}</span>
       <div className="min-w-0">
-        <p className="font-rounded text-xs font-semibold uppercase tracking-[0.16em] text-highlight">{when}</p>
-        <p className="mt-2 font-display text-xl font-medium leading-snug text-parchment md:text-2xl">{title}</p>
+        <span className="block font-rounded text-xs font-semibold uppercase tracking-[0.16em] text-highlight">{when}</span>
+        <span className="mt-2 block font-display text-xl font-medium leading-snug text-parchment md:text-2xl">{title}</span>
         {/* Body copy arrives as MDX paragraphs; flatten their outer margins. */}
         {children && (
-          <div className="mt-2 font-rounded text-base leading-relaxed text-secondary-text [&>p]:m-0 [&>p]:font-rounded [&>p]:text-base [&>p]:leading-relaxed [&>p]:text-secondary-text">
+          <div className="mt-2 font-rounded text-m-sub leading-normal text-secondary-text sm:text-base md:text-lg [&>p]:m-0 [&>p]:font-rounded [&>p]:text-[length:inherit] [&>p]:leading-[inherit] [&>p]:text-secondary-text">
             {children}
           </div>
         )}

@@ -103,7 +103,11 @@ export default async function NowPage() {
                     )}
                   </div>
                   <h2 className="mt-3 font-display text-3xl font-medium leading-tight text-parchment md:text-4xl">{e.title}</h2>
-                  <div className="mt-6 [&_figure]:mx-0 md:[&_figure]:mx-0 [&_figure_img]:rounded-2xl">{e.content}</div>
+                  {/* Body copy (paragraphs, list items, rewind notes) matches the intro
+                      line under the page heading: 15px on phones, 16px from sm, 18px from md. */}
+                  <div className="mt-6 [&_figure]:mx-0 md:[&_figure]:mx-0 [&_figure_img]:rounded-2xl [&_li]:text-m-sub [&_li]:leading-normal [&_p]:text-m-sub [&_p]:leading-normal sm:[&_li]:text-base sm:[&_p]:text-base md:[&_li]:text-lg md:[&_p]:text-lg">
+                    {e.content}
+                  </div>
                 </div>
               </li>
             );
