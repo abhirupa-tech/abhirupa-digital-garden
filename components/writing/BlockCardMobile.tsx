@@ -20,7 +20,7 @@ export function BlockCardMobile({ item, tone = DEFAULT_TONE }: { item: WritingIt
   return (
     <a
       href={item.href}
-      className="group flex flex-col overflow-hidden rounded-[14px] bg-secondary-bg shadow-[0px_1px_3px_rgba(0,0,0,0.15)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
+      className="group flex flex-col overflow-hidden rounded-[14px] bg-[#fffcf1] dark:bg-secondary-bg shadow-[0px_1px_3px_rgba(0,0,0,0.15)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
     >
       <div className={`relative aspect-[2/1] overflow-hidden ${item.cover ? 'bg-tertiary-bg' : tone || DEFAULT_TONE}`}>
         {item.cover ? (

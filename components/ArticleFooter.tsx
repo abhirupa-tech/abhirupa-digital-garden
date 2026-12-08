@@ -17,7 +17,7 @@ export function ArticleFooter({
 }) {
   return (
     <footer className="zone-article mt-12 sm:mt-16">
-      <RelatedPosts entries={related} items={related.map(toWritingItem)} />
+      <RelatedPosts items={related.map(toWritingItem)} />
 
       {entry.medium && (
         <p className="label mb-8 text-parchment-faint sm:mb-14">
