@@ -58,6 +58,10 @@ export type Talk = {
   slideImages?: { dir: string; count: number };
   /** ISO instant before which the deck stays locked (view + download), e.g. the talk's start. */
   slidesAvailableAt?: string;
+  /** Background photo for this talk's dark cards; defaults to the shared conference photo. */
+  image?: string;
+  /** CSS object-position for `image`, e.g. 'right center'. */
+  imagePosition?: string;
   repos: TalkRepo[];
 };
 
@@ -87,6 +91,8 @@ export const talks: Talk[] = [
     id: 'wearedevelopers-2026',
     event: 'WeAreDevelopers',
     edition: 'Conference India 2026',
+    image: '/speaking/wearedevelopers-2026/cover.webp',
+    imagePosition: 'right center',
     title: 'React Under Fire: Rendering Performance for Streaming Agent UIs',
     abstract: [
       'A single streamed agent response can trigger dozens of React state updates a second. This talk takes apart the rendering and state problems unique to agentic UIs, drawing on production work and a public benchmark of rendering strategies under agent event streams.',

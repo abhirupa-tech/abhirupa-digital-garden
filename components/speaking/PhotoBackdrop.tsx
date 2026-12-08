@@ -5,18 +5,37 @@
  * well above 7:1 against the scrim. Put it inside a `relative isolate
  * overflow-hidden` parent with `group` for the hover zoom.
  */
-export function PhotoBackdrop({ watermark }: { watermark?: string }) {
+export function PhotoBackdrop({
+  watermark,
+  src,
+  position,
+}: {
+  watermark?: string;
+  src?: string;
+  position?: string;
+}) {
+  const own = Boolean(src);
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/speaking/conference.jpg"
+        src={src || "/speaking/conference.jpg"}
         alt=""
-        className="absolute inset-0 -z-20 h-full w-full object-cover grayscale-[35%] transition-transform duration-[1.6s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+        style={position ? { objectPosition: position } : undefined}
+        className={`absolute inset-0 -z-20 h-full w-full object-cover ${own ? "" : "grayscale-[35%]"} transition-transform duration-[1.6s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105`}
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#140d09] via-[#140d09]/90 to-[#140d09]/55" />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#140d09]/90 via-transparent to-transparent" />
-      <div aria-hidden="true" className="absolute -bottom-32 -left-24 -z-10 h-80 w-80 rounded-full bg-[#d1480f]/30 blur-3xl" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-[#140d09] via-[#140d09]/90 to-[#140d09]/55"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-[#140d09]/90 via-transparent to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-32 -left-24 -z-10 h-80 w-80 rounded-full bg-[#d1480f]/30 blur-3xl"
+      />
       {watermark && (
         <span
           aria-hidden="true"
@@ -25,7 +44,11 @@ export function PhotoBackdrop({ watermark }: { watermark?: string }) {
           {watermark}
         </span>
       )}
-      <span className="sr-only">Background photo by Kevin Gonzalez on Unsplash</span>
+      {!own && (
+        <span className="sr-only">
+          Background photo by Kevin Gonzalez on Unsplash
+        </span>
+      )}
     </>
   );
 }
@@ -38,7 +61,9 @@ export function LivePill({ children }: { children: string }) {
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/70 motion-reduce:animate-none" />
         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
       </span>
-      <span className="font-rounded text-[0.7rem] font-bold uppercase tracking-[0.16em] text-white">{children}</span>
+      <span className="font-rounded text-[0.7rem] font-bold uppercase tracking-[0.16em] text-white">
+        {children}
+      </span>
     </span>
   );
 }

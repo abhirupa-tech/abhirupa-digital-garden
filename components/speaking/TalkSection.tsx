@@ -50,7 +50,7 @@ function Hero({ talk, upcoming }: { talk: Talk; upcoming: boolean }) {
 
   return (
     <header className="group relative isolate overflow-hidden rounded-[1.75rem] bg-[#1c1410] px-6 py-10 sm:px-10 md:py-14 lg:px-14">
-      <PhotoBackdrop watermark={talk.event} />
+      <PhotoBackdrop watermark={talk.event} src={talk.image} position={talk.imagePosition} />
 
       <div className="flex flex-wrap items-center gap-3">
         {upcoming && <LivePill>Upcoming</LivePill>}

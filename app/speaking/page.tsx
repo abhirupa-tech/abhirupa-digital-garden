@@ -1,25 +1,32 @@
-import type { Metadata } from 'next';
-import { site } from '@/lib/site';
-import { splitTalks } from '@/lib/speaking';
-import { Footer } from '@/components/Footer';
-import { Reveal } from '@/components/motion/Reveal';
-import { Agenda, InvitePanel, NextUp } from '@/components/speaking/TalkList';
+import type { Metadata } from "next";
+import { site } from "@/lib/site";
+import { splitTalks } from "@/lib/speaking";
+import { Footer } from "@/components/Footer";
+import { Reveal } from "@/components/motion/Reveal";
+import { Agenda, InvitePanel, NextUp } from "@/components/speaking/TalkList";
 
 const DESCRIPTION =
-  'Talks by Abhirupa Mitra on agentic AI interfaces and frontend performance: recordings, slide decks and the code behind each session.';
+  "Talks by Abhirupa Mitra on agentic AI interfaces and frontend performance: recordings, slide decks and the code behind each session.";
 
 export const metadata: Metadata = {
-  title: 'Speaking',
+  title: "Speaking",
   description: DESCRIPTION,
-  alternates: { canonical: '/speaking/' },
+  alternates: { canonical: "/speaking/" },
   openGraph: {
-    type: 'website',
+    type: "website",
     title: `Speaking · ${site.name}`,
     description: DESCRIPTION,
     url: `${site.url}/speaking/`,
     siteName: site.name,
     locale: site.locale,
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: `Speaking · ${site.name}` }],
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: `Speaking · ${site.name}`,
+      },
+    ],
   },
 };
 
@@ -43,11 +50,14 @@ export default function SpeakingPage() {
         </span>
 
         <div className="lg:pl-8">
-          <Reveal as="header" className="max-w-3xl">
+          <Reveal as="header">
             <span className="label">Speaking</span>
             {/* Same heading treatment as the Writing page, so the two read as a pair. */}
-            <h1 className="mt-4 font-display text-section font-medium leading-[1.05] text-parchment">
-              From the page <em className="font-normal italic text-highlight">to the stage</em>
+            <h1 className="mt-4 font-display text-section font-medium leading-[1.05] text-parchment sm:whitespace-nowrap">
+              From the page{" "}
+              <em className="font-normal italic text-highlight">
+                to the stage
+              </em>
             </h1>
           </Reveal>
 
@@ -57,21 +67,27 @@ export default function SpeakingPage() {
             </Reveal>
           )}
 
-          <section className="mt-12 md:mt-16" aria-labelledby="sessions">
-            <Reveal>
-              <div className="flex items-baseline justify-between gap-4">
-                <h2 id="sessions" className="font-display text-3xl font-medium text-parchment md:text-4xl">
-                  Sessions
-                </h2>
-                <span className="font-rounded text-sm text-parchment-muted">
-                  {upcoming.length} upcoming · {past.length} past
-                </span>
-              </div>
-            </Reveal>
-            <Reveal delay={0.06} className="mt-4">
-              <Agenda upcoming={upcoming} past={past} />
-            </Reveal>
-          </section>
+          {past.length > 0 && (
+            <section className="mt-12 md:mt-16" aria-labelledby="sessions">
+              <Reveal>
+                <div className="flex items-baseline justify-between gap-4">
+                  <h2
+                    id="sessions"
+                    className="font-display text-xl font-medium text-parchment md:text-2xl"
+                  >
+                    Previous sessions
+                  </h2>
+                  <span className="font-rounded text-sm text-parchment-muted">
+                    {past.length} {past.length === 1 ? "talk" : "talks"}
+                  </span>
+                </div>
+              </Reveal>
+              <Reveal delay={0.06} className="mt-4">
+                {/* The next talk is featured above; later upcoming ones still list here. */}
+                <Agenda upcoming={upcoming.slice(1)} past={past} />
+              </Reveal>
+            </section>
+          )}
 
           <Reveal className="mt-10 md:mt-12">
             <InvitePanel />

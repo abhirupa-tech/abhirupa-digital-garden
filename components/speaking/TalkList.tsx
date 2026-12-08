@@ -53,7 +53,7 @@ export function NextUp({ talk }: { talk: Talk }) {
       href={`/speaking/${talk.id}/`}
       className="group relative isolate block overflow-hidden rounded-[1.75rem] bg-[#1c1410] px-6 py-12 sm:px-10 md:min-h-[26rem] md:py-16 lg:px-16 lg:py-20"
     >
-      <PhotoBackdrop watermark={talk.event} />
+      <PhotoBackdrop watermark={talk.event} src={talk.image} position={talk.imagePosition} />
 
       <div className="flex flex-wrap items-center gap-3">
         <LivePill>Next up</LivePill>
