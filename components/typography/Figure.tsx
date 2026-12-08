@@ -11,8 +11,10 @@ type FigureProps = {
 
 /** Image with a caption underneath. No `src` yet? Falls back to the site's placeholder look. */
 export function Figure({ src, alt = '', caption, ratio = 'landscape' }: FigureProps) {
+  // Bleeds 2.5rem past the text column on md/lg; from xl the "In this piece"
+  // rail sits right beside the column, so figures stay inside it.
   return (
-    <figure className="my-8 sm:my-14 md:-mx-10">
+    <figure className="my-8 sm:my-14 md:-mx-10 xl:mx-0">
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img

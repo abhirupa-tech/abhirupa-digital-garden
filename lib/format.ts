@@ -28,8 +28,9 @@ export function readingTime(markdown: string): number {
  * the static HTML of the section hubs, so an unstripped `<Subnote>` ends up in
  * the crawlable copy search engines read off those pages.
  */
-export function plainExcerpt(markdown: string, max = 500): string {
-  const text = markdown
+/** Markdown stripped to plain prose, keeping paragraph breaks (blank lines). */
+function stripMarkdown(markdown: string): string {
+  return markdown
     .replace(/```[\s\S]*?```/g, ' ') // fenced code blocks
     .replace(/`([^`]+)`/g, '$1') // inline code
     // Self-closing MDX components (<Figure src="…" />) carry no prose — drop
@@ -45,11 +46,38 @@ export function plainExcerpt(markdown: string, max = 500): string {
     .replace(/^\s{0,3}(?:[-*+]|\d+\.)\s+/gm, '') // list markers
     .replace(/^\s*([-=*_]){3,}\s*$/gm, ' ') // horizontal rules
     .replace(/[*_~]{1,3}([^*_~]+)[*_~]{1,3}/g, '$1') // emphasis / strikethrough
-    .replace(/\|/g, ' ') // table pipes
-    .replace(/\s+/g, ' ')
-    .trim();
+    .replace(/\|/g, ' '); // table pipes
+}
+
+export function plainExcerpt(markdown: string, max = 500): string {
+  const text = stripMarkdown(markdown).replace(/\s+/g, ' ').trim();
   if (text.length <= max) return text;
   return `${text.slice(0, max).replace(/\s+\S*$/, '')}…`;
+}
+
+/**
+ * Like plainExcerpt, but as separate paragraphs: the opening prose split at
+ * the source's blank lines, up to about `max` characters in all, the last
+ * one cut at a word boundary with an ellipsis.
+ */
+export function plainExcerptParagraphs(markdown: string, max = 500): string[] {
+  const paras = stripMarkdown(markdown)
+    .split(/\n\s*\n/)
+    .map((p) => p.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  const out: string[] = [];
+  let left = max;
+  for (const p of paras) {
+    if (left <= 0) break;
+    if (p.length <= left) {
+      out.push(p);
+      left -= p.length;
+    } else {
+      out.push(`${p.slice(0, left).replace(/\s+\S*$/, '')}…`);
+      break;
+    }
+  }
+  return out;
 }
 
 /** "agentic-ai" -> "agentic ai": a tag slug read as words. */
