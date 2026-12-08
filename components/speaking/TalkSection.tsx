@@ -5,6 +5,7 @@ import { Reveal } from '@/components/motion/Reveal';
 import { Asterisk, Quarter } from './Shapes';
 import { ClampToFit } from './ClampToFit';
 import { DeckViewer } from './DeckViewer';
+import { talkWhen } from './TalkList';
 
 /*
  * The Speaking page as a soft poster grid: pastel tiles of different sizes,
@@ -77,7 +78,7 @@ function Pill({ children, soon }: { children: ReactNode; soon?: boolean }) {
 function Poster({ talk }: { talk: Talk }) {
   const d = talk.date ? new Date(`${talk.date}T00:00:00`) : null;
   const day = d ? d.getDate() : 'TBA';
-  const month = d ? d.toLocaleDateString('en-US', { month: 'long' }) : '';
+  const month = d ? d.toLocaleDateString('en-US', { month: 'long' }) : talk.dateLabel || '';
 
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-12 lg:grid-rows-[repeat(2,minmax(9.5rem,auto))]">
@@ -99,7 +100,7 @@ function Poster({ talk }: { talk: Talk }) {
           </h2>
           <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
             {[
-              ['Date', talk.date ? formatDate(talk.date) : 'TBA'],
+              ['Date', talkWhen(talk)],
               ['Time', talk.time || 'TBA'],
               ['Format', talk.format || 'Talk'],
             ].map(([k, v]) => (
@@ -116,7 +117,7 @@ function Poster({ talk }: { talk: Talk }) {
       {/* Date */}
       <div className={`${tile} flex flex-col justify-between bg-pastel-peach p-5 lg:col-span-2`}>
         <span className="font-rounded text-xs font-semibold uppercase tracking-[0.16em] text-pastel-ink/70">
-          {d ? d.getFullYear() : 'Date'}
+          {d ? d.getFullYear() : 'Session date'}
         </span>
         <span className="mt-4">
           <span className="block font-display text-5xl leading-none text-pastel-ink">{day}</span>
@@ -129,7 +130,7 @@ function Poster({ talk }: { talk: Talk }) {
         <Asterisk className="h-8 w-8 text-pastel-coral dark:text-[#f2bba5]" />
         <span className="mt-4">
           <span className="block font-rounded text-xs font-semibold uppercase tracking-[0.16em] text-pastel-ink/70">Where</span>
-          <span className="mt-1 block font-display text-2xl text-pastel-ink">{talk.stage || 'Stage TBA'}</span>
+          <span className="mt-1 block font-display text-2xl text-pastel-ink">{talk.stage || talk.location || 'Stage TBA'}</span>
         </span>
       </div>
 

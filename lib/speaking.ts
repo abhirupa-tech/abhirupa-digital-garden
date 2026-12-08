@@ -28,6 +28,13 @@ export type Talk = {
   abstract: string;
   /** ISO date of the session, or empty if not announced. */
   date: string;
+  /**
+   * What to show while the exact session date isn't announced, e.g. the
+   * conference's dates ("Apr 14 – 19, 2027"). Ignored once `date` is set.
+   */
+  dateLabel?: string;
+  /** City the conference is in, e.g. "Singapore". */
+  location?: string;
   /** Session time slot as printed on the agenda, e.g. "10:00 – 10:30". */
   time: string;
   /** Stage or room. */
@@ -55,6 +62,27 @@ export type Talk = {
 };
 
 export const talks: Talk[] = [
+  {
+    id: 'react-summit-asia-2027',
+    event: 'React Summit Asia',
+    edition: '2027',
+    title: 'Building Frontends for Always-on Agents: Designing for State, Sync, and Interrupts and Notifications',
+    abstract:
+      'Over the past few months, OpenAI’s dots, Meta’s Muse and Google’s Gemini Spark have all launched agents that keep working long after the user has closed the tab. Running an agent around the clock is no longer the hard part, but building the app around it still is, because most of what we know about frontend engineering assumes the user is there, sends a request and waits for a response.',
+    date: '',
+    dateLabel: 'Apr 14 – 19, 2027',
+    location: 'Singapore',
+    time: '',
+    stage: '',
+    format: 'Talk',
+    topics: ['Agentic AI', 'React', 'State Management', 'Design Systems'],
+    eventUrl: 'https://gitnation.com/person/abhirupa-mitra',
+    sessionUrl:
+      'https://gitnation.com/contents/building-frontends-for-always-on-agents-designing-for-state-sync-and-interrupts-and-notifications',
+    youtubeId: '',
+    slidesUrl: '',
+    repos: [],
+  },
   {
     id: 'wearedevelopers-2026',
     event: 'WeAreDevelopers',

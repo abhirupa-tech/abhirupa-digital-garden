@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { site } from '@/lib/site';
-import { splitTalks, type Talk } from '@/lib/speaking';
+import { splitTalks } from '@/lib/speaking';
 import { Footer } from '@/components/Footer';
 import { Reveal } from '@/components/motion/Reveal';
-import { InviteCard, TalkCard } from '@/components/speaking/TalkCard';
+import { Agenda, NextUp } from '@/components/speaking/TalkList';
 
 const DESCRIPTION =
   'Talks by Abhirupa Mitra on agentic AI interfaces and frontend performance: recordings, slide decks and the code behind each session.';
@@ -23,36 +23,11 @@ export const metadata: Metadata = {
   },
 };
 
-function Group({ label, talks, offset, invite }: { label: string; talks: Talk[]; offset: number; invite?: boolean }) {
-  return (
-    <section className="mt-16 md:mt-20">
-      <Reveal>
-        <div className="flex items-center gap-3">
-          <span className="label text-parchment-muted">{label}</span>
-          <span className="font-rounded text-xs text-parchment-faint">{talks.length}</span>
-          <span aria-hidden="true" className="h-px flex-1 bg-hairline" />
-        </div>
-      </Reveal>
-      <ul className="mt-6 grid gap-3 lg:grid-cols-12">
-        {talks.map((t, i) => (
-          <Reveal as="li" key={t.id} delay={0.06 * i} className="lg:col-span-8">
-            <TalkCard talk={t} index={offset + i} />
-          </Reveal>
-        ))}
-        {invite && (
-          <Reveal as="li" delay={0.06 * talks.length} className="lg:col-span-4">
-            <InviteCard />
-          </Reveal>
-        )}
-      </ul>
-    </section>
-  );
-}
-
 /**
- * Speaking index: upcoming talks soonest-first, then past talks newest-first.
- * Each card opens the talk's own page (/speaking/<id>/). Add a talk by adding
- * an entry to lib/speaking.ts.
+ * Speaking index: the next talk as a quiet feature, then every session as a
+ * numbered agenda row (upcoming soonest-first, then past newest-first). Each
+ * row opens the talk's own page (/speaking/<id>/). Add a talk by adding an
+ * entry to lib/speaking.ts.
  */
 export default function SpeakingPage() {
   const { upcoming, past } = splitTalks();
@@ -80,8 +55,27 @@ export default function SpeakingPage() {
             </p>
           </Reveal>
 
-          <Group label="Upcoming" talks={upcoming} offset={0} invite />
-          {past.length > 0 && <Group label="Past talks" talks={past} offset={upcoming.length} />}
+          {upcoming[0] && (
+            <Reveal delay={0.08} className="mt-16 md:mt-20">
+              <NextUp talk={upcoming[0]} />
+            </Reveal>
+          )}
+
+          <section className="mt-16 md:mt-24" aria-labelledby="sessions">
+            <Reveal>
+              <div className="flex items-baseline justify-between gap-4">
+                <h2 id="sessions" className="font-display text-3xl font-medium text-parchment md:text-4xl">
+                  Sessions
+                </h2>
+                <span className="font-rounded text-sm text-parchment-muted">
+                  {upcoming.length} upcoming · {past.length} past
+                </span>
+              </div>
+            </Reveal>
+            <Reveal delay={0.06} className="mt-6">
+              <Agenda upcoming={upcoming} past={past} />
+            </Reveal>
+          </section>
         </div>
       </main>
       <Footer />
