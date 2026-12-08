@@ -1,4 +1,7 @@
-import type { WritingItem } from './WritingIndex';
+import type { WritingItem } from '@/lib/writing';
+
+// Fill for the image section when a piece has no cover and no tone was passed.
+const DEFAULT_TONE = 'bg-[#f2cfb8] text-[#3a1d12] dark:bg-[#7a3b24] dark:text-[#fbeee2]';
 
 /**
  * The Writing index card on phones. Every piece gets the same two-part block,
@@ -13,13 +16,13 @@ import type { WritingItem } from './WritingIndex';
  * follow the content without any empty bands. Sizes come from the mobile
  * type system (text-m-*), so the cards match every other page.
  */
-export function BlockCardMobile({ item, tone }: { item: WritingItem; tone: string }) {
+export function BlockCardMobile({ item, tone = DEFAULT_TONE }: { item: WritingItem; tone?: string }) {
   return (
     <a
       href={item.href}
       className="group flex flex-col overflow-hidden rounded-[14px] bg-secondary-bg shadow-[0px_1px_3px_rgba(0,0,0,0.15)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
     >
-      <div className={`relative aspect-[16/9] overflow-hidden ${item.cover ? 'bg-tertiary-bg' : tone}`}>
+      <div className={`relative aspect-[16/9] overflow-hidden ${item.cover ? 'bg-tertiary-bg' : tone || DEFAULT_TONE}`}>
         {item.cover ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img

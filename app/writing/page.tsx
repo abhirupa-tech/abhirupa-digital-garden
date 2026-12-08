@@ -5,7 +5,8 @@ import { formatDate, readingTime, tagSlug } from '@/lib/format';
 import { site } from '@/lib/site';
 import { cloudinaryUrl } from '@/lib/cloudinary';
 import { Footer } from '@/components/Footer';
-import { WritingIndex, type WritingItem } from '@/components/writing/WritingIndex';
+import { WritingIndex } from '@/components/writing/WritingIndex';
+import { toWritingItem, type WritingItem } from '@/lib/writing';
 
 const DESCRIPTION =
   'Every essay, guide and playbook by Abhirupa Mitra on agentic AI interfaces, frontend for AI and design thinking, newest first, filterable by format and topic.';
@@ -39,22 +40,7 @@ function allItems(): WritingItem[] {
     .flatMap((zone) => getEntries(zone.id))
     .filter((e) => !e.draft && !e.link)
     .sort((a, b) => (a.date < b.date ? 1 : -1))
-    .map((e) => ({
-      href: `/${e.section}/${e.slug}/`,
-      title: e.title,
-      description: e.description,
-      type: e.type,
-      typeSlug: typeSlug(e.type),
-      date: e.date,
-      dateLabel: formatDate(e.date),
-      year: e.date.slice(0, 4),
-      minutes: readingTime(e.body),
-      section: zoneById[e.section]?.kicker ?? e.section,
-      tags: e.tags.map(tagSlug),
-      tagNames: e.tags,
-      cover: e.cover ? cloudinaryUrl(e.cover, { width: 800 }) : '',
-      coverAlt: e.coverAlt || e.title,
-    }));
+    .map(toWritingItem);
 }
 
 function facets(values: string[], label: (v: string) => string) {

@@ -2,7 +2,9 @@
 
 import type { ContentEntry } from '@/lib/content';
 import { formatDate } from '@/lib/format';
+import type { WritingItem } from '@/lib/writing';
 import { CoverImage } from './CoverImage';
+import { BlockCardMobile } from './writing/BlockCardMobile';
 import { TypeBadge } from './TypeBadge';
 import { Reveal } from './motion/Reveal';
 import { HoverLink, AnimatedTitle } from './motion/HoverLink';
@@ -13,7 +15,7 @@ import { HoverLink, AnimatedTitle } from './motion/HoverLink';
  * "Read →". Cards equalize height in their row and lift a touch on hover, so
  * the block reads as one neat set rather than a heavy grid.
  */
-export function RelatedPosts({ entries }: { entries: ContentEntry[] }) {
+export function RelatedPosts({ entries, items }: { entries: ContentEntry[]; items: WritingItem[] }) {
   if (entries.length === 0) return null;
 
   return (
@@ -23,7 +25,16 @@ export function RelatedPosts({ entries }: { entries: ContentEntry[] }) {
       </h2>
       <p className="label mt-2 text-parchment-muted">More essays, guides and playbooks</p>
 
-      <div className="mt-7 grid gap-5 sm:grid-cols-3">
+      {/* Phones: the same BlockCardMobile cards as the Writing page. */}
+      <ul className="mt-6 flex flex-col gap-4 sm:hidden">
+        {items.map((item) => (
+          <li key={item.href}>
+            <BlockCardMobile item={item} />
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-7 hidden gap-5 sm:grid sm:grid-cols-3">
         {entries.map((entry, i) => (
           <Reveal key={`${entry.section}/${entry.slug}`} delay={0.08 * i}>
             <HoverLink

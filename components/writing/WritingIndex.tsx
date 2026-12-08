@@ -3,25 +3,9 @@
 import { useMemo, useState, useSyncExternalStore } from 'react';
 import { BlockCardMobile } from './BlockCardMobile';
 
-export type WritingItem = {
-  href: string;
-  title: string;
-  description: string;
-  type: string;
-  typeSlug: string;
-  date: string;
-  dateLabel: string;
-  year: string;
-  minutes: number;
-  section: string;
-  /** Topic slugs, for filtering. */
-  tags: string[];
-  /** Topic display names, for the card. */
-  tagNames: string[];
-  /** Ready-to-use cover URL, or '' when the piece has none. */
-  cover: string;
-  coverAlt: string;
-};
+import type { WritingItem } from '@/lib/writing';
+
+export type { WritingItem };
 
 /**
  * One card style per format, in warm light tones (cream, sand, light

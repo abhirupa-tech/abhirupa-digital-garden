@@ -218,7 +218,10 @@ export default async function PiecePage({ params }: { params: Promise<PageParams
             <Heading level={1} className="mt-4">
               {entry.title}
             </Heading>
-            {entry.description && <Subtitle>{entry.description}</Subtitle>}
+            {entry.description && (
+              // Phones: the dek in the rust accent (the deeper shade, for 4.5:1+ at this size).
+              <Subtitle className="max-sm:text-highlight-strong">{entry.description}</Subtitle>
+            )}
 
             {/* Byline: who, how long, when — the commitment cost at a glance. */}
             <div className="mt-6 flex items-center gap-3 sm:mt-8">
