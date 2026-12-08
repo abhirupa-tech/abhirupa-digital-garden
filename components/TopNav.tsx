@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { zones, visibleZones } from '@/lib/data';
 import { site } from '@/lib/site';
 import { ThemeToggle } from './ThemeToggle';
@@ -131,33 +132,119 @@ function WritingMenu({ path }: { path: string }) {
   );
 }
 
-/** Phone menu: one button, everything inside. */
+/**
+ * Phone menu: a full-screen sheet over a heavily blurred page. It renders in a
+ * portal on <body>, because the header bar's transform and backdrop-filter
+ * would otherwise trap a `fixed` child inside the bar's own few pixels.
+ */
 function MobileMenu({ path }: { path: string }) {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
+
+  // Close on navigation.
+  useEffect(() => setOpen(false), [path]);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false);
     };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      document.removeEventListener('keydown', onKey);
+    };
   }, [open]);
 
-  const item = (href: string, label: string, blurb?: string) => (
-    <li key={href}>
-      <a
-        href={href}
-        aria-current={isActive(path, href) ? 'page' : undefined}
-        onClick={() => setOpen(false)}
-        className="block py-2.5"
-      >
-        <span className={`block font-body text-lg ${isActive(path, href) ? 'text-highlight' : 'text-parchment'}`}>
-          {label}
-        </span>
-        {blurb && <span className="block font-rounded text-sm text-parchment-muted">{blurb}</span>}
-      </a>
-    </li>
+  const close = () => setOpen(false);
+  const toggle = (
+    <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
+      {open ? (
+        <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      ) : (
+        <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      )}
+    </svg>
+  );
+  const btn =
+    'flex h-11 w-11 items-center justify-center rounded-full text-parchment transition-colors duration-300 hover:text-highlight';
+
+  const sheet = (
+    <div
+      id="mobile-menu"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site menu"
+      className="fixed inset-0 z-[100] flex flex-col bg-primary-bg/80 backdrop-blur-2xl lg:hidden"
+    >
+      <div className="flex items-center justify-between gap-6 px-6 py-3 md:px-10">
+        <Link href="/" onClick={close} className="font-display text-lg leading-none text-parchment">
+          {site.name}
+        </Link>
+        <button type="button" onClick={close} aria-label="Close menu" className={btn}>
+          {toggle}
+        </button>
+      </div>
+
+      <nav aria-label="Site" className="flex-1 overflow-y-auto overscroll-contain px-6 pb-10 pt-6 md:px-10">
+        <ul>
+          {[{ href: '/writing/', label: 'Writing' }, ...PAGE_LINKS].map((l) => {
+            const on = l.href === '/writing/' ? isActive(path, '/writing/') : isActive(path, l.href);
+            return (
+              <li key={l.href} className="border-b border-hairline">
+                <a
+                  href={l.href}
+                  aria-current={on ? 'page' : undefined}
+                  onClick={close}
+                  className="flex items-center justify-between py-4"
+                >
+                  <span className={`font-display text-4xl font-medium ${on ? 'text-highlight' : 'text-parchment'}`}>
+                    {l.label}
+                  </span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true" className="h-4 w-4 text-parchment-faint" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+                  </svg>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        <p className="label mt-8">Read by section</p>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {WRITING_LINKS.filter((l) => l.href !== '/writing/').map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                aria-current={isActive(path, l.href) ? 'page' : undefined}
+                onClick={close}
+                className={`inline-block rounded-full border px-4 py-2 font-rounded text-sm font-medium transition-colors ${
+                  isActive(path, l.href)
+                    ? 'border-highlight text-highlight'
+                    : 'border-hairline text-parchment hover:border-highlight hover:text-highlight'
+                }`}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-10 flex items-center justify-between border-t border-hairline pt-6">
+          <a href="#stay-updated" onClick={close} className="font-rounded text-sm font-semibold text-highlight">
+            Stay updated
+          </a>
+          <div className="flex items-center gap-3">
+            <span className="font-rounded text-sm text-parchment-muted">Light / dark</span>
+            <ThemeToggle />
+          </div>
+        </div>
+      </nav>
+    </div>
   );
 
   return (
@@ -168,35 +255,11 @@ function MobileMenu({ path }: { path: string }) {
         aria-label={open ? 'Close menu' : 'Open menu'}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="flex h-11 w-11 items-center justify-center rounded-full text-parchment transition-colors duration-300 hover:text-highlight"
+        className={btn}
       >
-        <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
-          {open ? (
-            <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          ) : (
-            <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          )}
-        </svg>
+        {toggle}
       </button>
-      <nav
-        id="mobile-menu"
-        aria-label="Site"
-        hidden={!open}
-        className="fixed inset-x-0 top-[4.25rem] bottom-0 overflow-y-auto border-t border-parchment/10 bg-primary-bg px-6 pb-10 pt-4"
-      >
-        <p className="label">Writing</p>
-        <ul className="mt-1 divide-y divide-parchment/10">
-          {WRITING_LINKS.map((l) => item(l.href, l.label, l.blurb))}
-        </ul>
-        <ul className="mt-6 divide-y divide-parchment/10 border-t border-parchment/10">
-          {PAGE_LINKS.map((l) => item(l.href, l.label))}
-          {item('#stay-updated', 'Stay updated')}
-        </ul>
-        <div className="mt-6 flex items-center gap-3">
-          <ThemeToggle />
-          <span className="font-rounded text-sm text-parchment-muted">Light / dark</span>
-        </div>
-      </nav>
+      {mounted && open && createPortal(sheet, document.body)}
     </div>
   );
 }
