@@ -61,7 +61,7 @@ export function LivePill({ children }: { children: string }) {
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/70 motion-reduce:animate-none" />
         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
       </span>
-      <span className="font-rounded text-[0.7rem] font-bold uppercase tracking-[0.16em] text-white">
+      <span className="font-rounded text-m-label sm:text-[0.7rem] font-bold uppercase tracking-[0.16em] text-white">
         {children}
       </span>
     </span>

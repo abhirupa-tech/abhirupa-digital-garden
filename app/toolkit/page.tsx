@@ -40,7 +40,7 @@ const TOOLS: Tool[] = [
     tag: '<Subnote note="…">',
     purpose: 'A definition or aside that opens on hover, focus or tap.',
     demo: (
-      <p className="font-rounded text-[1.08rem] leading-[1.6] text-parchment sm:text-[1.2rem]">
+      <p className="font-rounded text-m-body leading-[1.5] sm:leading-[1.6] text-parchment sm:text-[1.2rem]">
         Agents are tested by turning their findings into{' '}
         <Subnote note="Tests that lock in behaviour that already works, so a later change that breaks it fails the build.">
           regression tests
@@ -109,7 +109,7 @@ const TOOLS: Tool[] = [
     tag: '<Citation n source href>',
     purpose: 'A numbered source marker that reveals the reference on hover or tap.',
     demo: (
-      <p className="font-rounded text-[1.08rem] leading-[1.6] text-parchment sm:text-[1.2rem]">
+      <p className="font-rounded text-m-body leading-[1.5] sm:leading-[1.6] text-parchment sm:text-[1.2rem]">
         Self-speculation decodes about four times faster on the same hardware.
         <Citation n={1} source="NVIDIA, Nemotron-Labs Diffusion" />
       </p>
@@ -143,7 +143,7 @@ export default function ToolkitPage() {
           <h1 className="mt-4 font-display text-section font-medium leading-[1.05] text-parchment">
             The components I write with
           </h1>
-          <p className="mt-5 font-rounded text-lg leading-relaxed text-secondary-text md:text-xl">
+          <p className="mt-4 font-rounded text-m-sub leading-normal text-secondary-text sm:text-lg md:text-xl">
             Every piece here is MDX, written with a small set of React components. These are the
             real ones, rendered live, with the line of MDX that produces each.
           </p>

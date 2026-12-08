@@ -59,7 +59,7 @@ export default function LabHub() {
           <h1 className="mt-4 font-display text-section font-medium text-parchment">
             Live experiments in agentic interface morphology
           </h1>
-          <p className="mt-4 font-rounded text-lg font-light leading-relaxed text-parchment-muted">
+          <p className="mt-4 font-rounded text-m-sub font-light leading-normal text-parchment-muted sm:text-lg sm:leading-relaxed">
             Working prototypes for agentic AI — interfaces that reveal an agent&rsquo;s
             state, confidence, and thinking, beyond loaders and progress bars.
           </p>

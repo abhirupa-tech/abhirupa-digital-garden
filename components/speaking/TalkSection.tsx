@@ -59,14 +59,14 @@ function Hero({ talk, upcoming }: { talk: Talk; upcoming: boolean }) {
         </span>
       </div>
 
-      <h1 className="mt-6 max-w-4xl font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.01em] text-[#fbf6f0] [text-wrap:balance] sm:text-[2.6rem] lg:text-[3.4rem]">
+      <h1 className="mt-6 max-w-4xl font-display text-m-title font-medium leading-[1.08] tracking-[-0.01em] text-[#fbf6f0] [text-wrap:balance] sm:text-[2.6rem] lg:text-[3.4rem]">
         {talk.title || 'Talk title coming soon'}
       </h1>
 
       <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
         {facts.map(([k, v]) => (
           <div key={k} className="border-l border-white/25 pl-4">
-            <dt className="font-rounded text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white/70">{k}</dt>
+            <dt className="font-rounded text-m-label sm:text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white/70">{k}</dt>
             <dd className="mt-1 font-rounded text-sm font-semibold text-white">{v}</dd>
           </div>
         ))}
@@ -120,7 +120,7 @@ function VideoStage({ talk }: { talk: Talk }) {
     <figure className="relative flex aspect-video flex-col justify-between overflow-hidden rounded-[1.25rem] bg-[#140d09] p-5 sm:p-6">
       <div aria-hidden="true" className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#d1480f]/20 blur-3xl" />
       <div className="relative flex min-w-0 items-center gap-2">
-        <span className="shrink-0 rounded bg-white/10 px-2 py-0.5 font-rounded text-[0.65rem] font-bold uppercase tracking-[0.16em] text-white/80">
+        <span className="shrink-0 rounded bg-white/10 px-2 py-0.5 font-rounded text-m-label sm:text-[0.65rem] font-bold uppercase tracking-[0.16em] text-white/80">
           Recording
         </span>
         <span className="min-w-0 truncate font-display text-sm text-white/80">{talk.title}</span>
@@ -141,7 +141,7 @@ function VideoStage({ talk }: { talk: Talk }) {
         <span className="h-1 flex-1 rounded-full bg-white/15">
           <span className="block h-full w-[12%] rounded-full bg-[#d1480f]" />
         </span>
-        <span className="font-rounded text-[0.7rem] tabular-nums text-white/60">0:00</span>
+        <span className="font-rounded text-m-label sm:text-[0.7rem] tabular-nums text-white/60">0:00</span>
       </div>
     </figure>
   );

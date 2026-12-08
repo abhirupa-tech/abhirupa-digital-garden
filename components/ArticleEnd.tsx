@@ -32,7 +32,7 @@ export function ArticleEnd() {
           className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-white/70 dark:ring-white/10"
         />
         <div className="min-w-0">
-          <p className="font-rounded text-[0.7rem] uppercase tracking-label text-parchment-faint">Written by</p>
+          <p className="font-rounded text-m-label sm:text-[0.7rem] uppercase tracking-label text-parchment-faint">Written by</p>
           <Link
             href="/about/"
             className="font-display text-lg leading-tight text-parchment transition-colors duration-300 hover:text-rust-deep dark:hover:text-rust-soft"
@@ -42,7 +42,7 @@ export function ArticleEnd() {
         </div>
       </div>
 
-      <p className="relative mt-3 font-rounded text-[0.95rem] leading-relaxed text-parchment-muted">
+      <p className="relative mt-3 font-rounded text-m-sub sm:text-[0.95rem] leading-relaxed text-parchment-muted">
         {site.role}, writing about agentic AI interfaces, design thinking and slow living.
       </p>
       <div className="relative mt-2 flex flex-wrap gap-x-4 gap-y-1 font-rounded text-sm">
@@ -64,7 +64,7 @@ export function ArticleEnd() {
         className="group relative mt-5 flex items-center gap-2.5 rounded-full bg-linear-to-r from-[#3b2a20] to-[#b4501a] px-4 py-2.5 text-white shadow-md shadow-[#3b2a20]/20 transition-shadow duration-300 hover:shadow-lg hover:shadow-[#b4501a]/30 sm:inline-flex sm:pr-5 dark:from-[#7a5a45] dark:to-[#d2621f]"
       >
         <span aria-hidden="true" className="text-lg leading-none">☕</span>
-        <span className="font-rounded text-[0.95rem]">
+        <span className="font-rounded text-m-sub sm:text-[0.95rem]">
           Love what you read? <span className="whitespace-nowrap font-medium">Buy me a coffee</span>
         </span>
         <span aria-hidden="true" className="ml-auto pl-1 transition-transform duration-300 group-hover:translate-x-1">→</span>

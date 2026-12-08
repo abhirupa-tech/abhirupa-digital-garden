@@ -78,6 +78,28 @@
   --text-sub: clamp(1.25rem, 2vw, 1.75rem);
   --text-sub--line-height: 1.3;
 
+  /* ── Mobile type system ──────────────────────────────────────────────
+     Five fixed sizes for phones (below the sm breakpoint). Every element's
+     unprefixed size class is one of these (or a named size that maps onto
+     one, see the max-width: 40rem block below); sm:/md: classes then take
+     over for larger screens. Pixel values on purpose: they don't move with
+     the root font-size, so a phone always gets exactly these sizes.
+       title    page titles (h1)                      30 / 1.12
+       heading  section + card titles (h2, h3)        20 / 1.3
+       body     paragraphs, list items, quotes        17 / 1.55
+       sub      subtitles, descriptions, meta, chips  15 / 1.45
+       label    small-caps kickers, captions, badges  12 / 1.4   */
+  --text-m-title: 30px;
+  --text-m-title--line-height: 1.12;
+  --text-m-heading: 20px;
+  --text-m-heading--line-height: 1.3;
+  --text-m-body: 17px;
+  --text-m-body--line-height: 1.55;
+  --text-m-sub: 15px;
+  --text-m-sub--line-height: 1.45;
+  --text-m-label: 12px;
+  --text-m-label--line-height: 1.4;
+
   --tracking-label: 0.14em;
 
   --container-editorial: 78rem;
@@ -158,7 +180,7 @@
 
 @utility label {
   /* Small caps editorial label — the 4th type scale */
-  @apply font-body uppercase tracking-label text-[0.75rem] text-parchment-faint;
+  @apply font-body uppercase tracking-label text-m-label sm:text-[0.75rem] text-parchment-faint;
 }
 
 /* ── Blog type scale ────────────────────────────────────────────────────────
@@ -169,19 +191,19 @@
 
 /* The single spotlighted piece (homepage + section-page hero feature). */
 @utility t-feature-title {
-  @apply font-display font-medium leading-snug text-[1.7rem] md:text-[2.1rem];
+  @apply font-display font-medium leading-snug text-m-heading sm:text-[1.7rem] md:text-[2.1rem];
 }
 @utility t-feature-sub {
-  @apply font-rounded leading-relaxed text-base md:text-lg;
+  @apply font-rounded leading-relaxed text-m-sub sm:text-base md:text-lg;
 }
 
 /* Every "small" blog post in a list or card — one heading size site-wide. */
 @utility t-card-title {
-  @apply font-rounded font-medium leading-snug text-[1.125rem];
+  @apply font-rounded font-medium leading-snug text-m-heading sm:text-[1.125rem];
 }
 /* Every card/list description — one subheading size site-wide. */
 @utility t-card-sub {
-  @apply font-rounded leading-relaxed text-[1rem];
+  @apply font-rounded leading-relaxed text-m-sub sm:text-[1rem];
 }
 
 @utility accent-rule {
@@ -422,6 +444,35 @@
      down a step on small screens — headings, body, labels, tags — without
      editing any component. The mac variant keeps its relative bump via calc(). */
   @media (max-width: 40rem) {
+    /* Named sizes fold onto the five mobile sizes, and long-form leading
+       tightens a step, so text reads denser on a phone. */
+    :root {
+      --text-xs: var(--text-m-label);
+      --text-xs--line-height: var(--text-m-label--line-height);
+      --text-sm: var(--text-m-sub);
+      --text-sm--line-height: var(--text-m-sub--line-height);
+      --text-base: var(--text-m-body);
+      --text-base--line-height: var(--text-m-body--line-height);
+      --text-lg: var(--text-m-body);
+      --text-lg--line-height: var(--text-m-body--line-height);
+      --text-xl: var(--text-m-heading);
+      --text-xl--line-height: var(--text-m-heading--line-height);
+      --text-2xl: var(--text-m-heading);
+      --text-2xl--line-height: var(--text-m-heading--line-height);
+      --text-3xl: var(--text-m-heading);
+      --text-3xl--line-height: var(--text-m-heading--line-height);
+      --text-sub: var(--text-m-sub);
+      --text-sub--line-height: var(--text-m-sub--line-height);
+      --text-4xl: var(--text-m-title);
+      --text-5xl: var(--text-m-title);
+      --text-6xl: var(--text-m-title);
+      --text-7xl: var(--text-m-title);
+      --text-section: var(--text-m-title);
+      --text-hero: var(--text-m-title);
+      --leading-relaxed: 1.55;
+      --leading-loose: 1.6;
+      --leading-normal: 1.45;
+    }
     html {
       font-size: 93.75%;
     }

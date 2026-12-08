@@ -114,7 +114,7 @@ export default function WritingPage() {
             Writing,{' '}
             <em className="font-normal italic text-highlight">out loud.</em>
           </h1>
-          <p className="mt-5 max-w-[620px] font-rounded text-lg leading-relaxed text-parchment-muted md:text-[1.1875rem]">
+          <p className="mt-4 max-w-[620px] font-rounded text-m-sub leading-normal text-parchment-muted sm:text-lg sm:leading-relaxed md:text-[1.1875rem]">
             Essays, guides and playbooks on designing and building frontends for AI agents.
           </p>
         </header>

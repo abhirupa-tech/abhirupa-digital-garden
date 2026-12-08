@@ -11,7 +11,7 @@ import type { ReactNode } from 'react';
 export function Subtitle({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div
-      className={`mt-4 font-rounded text-[1.35rem] font-normal not-italic leading-snug tracking-tight text-secondary-text sm:text-[1.6rem] [&_p]:mb-0 [&_p]:font-rounded [&_p]:text-[1.35rem] [&_p]:font-normal [&_p]:not-italic [&_p]:leading-snug [&_p]:tracking-tight [&_p]:text-secondary-text sm:[&_p]:text-[1.6rem] ${className ?? ''}`}
+      className={`mt-4 font-rounded text-m-sub font-normal not-italic leading-snug tracking-tight text-secondary-text sm:text-[1.6rem] [&_p]:mb-0 [&_p]:font-rounded [&_p]:text-m-sub [&_p]:font-normal [&_p]:not-italic [&_p]:leading-snug [&_p]:tracking-tight [&_p]:text-secondary-text sm:[&_p]:text-[1.6rem] ${className ?? ''}`}
     >
       {children}
     </div>

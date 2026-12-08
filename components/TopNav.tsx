@@ -179,7 +179,7 @@ function MobileMenu({ path }: { path: string }) {
       role="dialog"
       aria-modal="true"
       aria-label="Site menu"
-      className="fixed inset-0 z-[100] flex flex-col bg-primary-bg/80 backdrop-blur-2xl lg:hidden"
+      className="fixed inset-0 z-[100] flex h-dvh flex-col overflow-hidden bg-primary-bg/80 backdrop-blur-2xl lg:hidden"
     >
       <div className="flex items-center justify-between gap-6 px-6 py-3 md:px-10">
         <Link href="/" onClick={close} className="font-display text-lg leading-none text-parchment">
@@ -190,58 +190,53 @@ function MobileMenu({ path }: { path: string }) {
         </button>
       </div>
 
-      <nav aria-label="Site" className="flex-1 overflow-y-auto overscroll-contain px-6 pb-10 pt-6 md:px-10">
-        <ul>
-          {[{ href: '/writing/', label: 'Writing' }, ...PAGE_LINKS].map((l) => {
-            const on = l.href === '/writing/' ? isActive(path, '/writing/') : isActive(path, l.href);
-            return (
-              <li key={l.href} className="border-b border-hairline">
+      <nav aria-label="Site" className="flex min-h-0 flex-1 flex-col justify-between px-8 pb-[max(2rem,env(safe-area-inset-bottom))] pt-8">
+        <div>
+          <ul className="space-y-1">
+            {[{ href: '/writing/', label: 'Writing' }, ...PAGE_LINKS].map((l) => {
+              const on = isActive(path, l.href);
+              return (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    aria-current={on ? 'page' : undefined}
+                    onClick={close}
+                    className={`flex items-center gap-3 py-2 font-display text-m-heading transition-colors ${
+                      on ? 'text-highlight' : 'text-parchment hover:text-highlight'
+                    }`}
+                  >
+                    {l.label}
+                    {on && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-highlight" />}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <p className="label mt-8">Sections</p>
+          <ul className="mt-2 space-y-0.5">
+            {WRITING_LINKS.filter((l) => l.href !== '/writing/').map((l) => (
+              <li key={l.href}>
                 <a
                   href={l.href}
-                  aria-current={on ? 'page' : undefined}
+                  aria-current={isActive(path, l.href) ? 'page' : undefined}
                   onClick={close}
-                  className="flex items-center justify-between py-4"
+                  className={`block py-1.5 font-rounded text-m-sub transition-colors ${
+                    isActive(path, l.href) ? 'text-highlight' : 'text-parchment-muted hover:text-parchment'
+                  }`}
                 >
-                  <span className={`font-display text-4xl font-medium ${on ? 'text-highlight' : 'text-parchment'}`}>
-                    {l.label}
-                  </span>
-                  <svg viewBox="0 0 16 16" aria-hidden="true" className="h-4 w-4 text-parchment-faint" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
-                  </svg>
+                  {l.label}
                 </a>
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ul>
+        </div>
 
-        <p className="label mt-8">Read by section</p>
-        <ul className="mt-3 flex flex-wrap gap-2">
-          {WRITING_LINKS.filter((l) => l.href !== '/writing/').map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                aria-current={isActive(path, l.href) ? 'page' : undefined}
-                onClick={close}
-                className={`inline-block rounded-full border px-4 py-2 font-rounded text-sm font-medium transition-colors ${
-                  isActive(path, l.href)
-                    ? 'border-highlight text-highlight'
-                    : 'border-hairline text-parchment hover:border-highlight hover:text-highlight'
-                }`}
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-10 flex items-center justify-between border-t border-hairline pt-6">
-          <a href="#stay-updated" onClick={close} className="font-rounded text-sm font-semibold text-highlight">
+        <div className="flex items-center justify-between border-t border-hairline pt-5">
+          <a href="#stay-updated" onClick={close} className="font-rounded text-m-sub text-parchment-muted hover:text-highlight">
             Stay updated
           </a>
-          <div className="flex items-center gap-3">
-            <span className="font-rounded text-sm text-parchment-muted">Light / dark</span>
-            <ThemeToggle />
-          </div>
+          <ThemeToggle />
         </div>
       </nav>
     </div>

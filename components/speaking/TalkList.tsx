@@ -62,7 +62,7 @@ export function NextUp({ talk }: { talk: Talk }) {
         </span>
       </div>
 
-      <h2 className="mt-6 max-w-4xl font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.01em] text-[#fbf6f0] [text-wrap:balance] sm:text-[2.9rem] lg:text-[3.8rem]">
+      <h2 className="mt-6 max-w-4xl font-display text-m-title font-medium leading-[1.08] tracking-[-0.01em] text-[#fbf6f0] [text-wrap:balance] sm:text-[2.9rem] lg:text-[3.8rem]">
         {talk.title || 'Talk title coming soon'}
       </h2>
 
@@ -70,7 +70,7 @@ export function NextUp({ talk }: { talk: Talk }) {
         <dl className="flex flex-wrap gap-x-10 gap-y-4">
           {facts.map(([k, v]) => (
             <div key={k} className="border-l border-white/25 pl-4">
-              <dt className="font-rounded text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white/70">{k}</dt>
+              <dt className="font-rounded text-m-label sm:text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white/70">{k}</dt>
               <dd className="mt-1 font-rounded text-sm font-semibold text-white">{v}</dd>
             </div>
           ))}

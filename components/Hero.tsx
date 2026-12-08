@@ -28,7 +28,7 @@ export function Hero() {
 
         <motion.h1
           {...rise(0.25)}
-          className="max-w-[18ch] font-display text-[clamp(1.9rem,4.6vw,4rem)] font-medium leading-[1.08] tracking-[-0.015em] text-parchment lg:max-w-[24ch]"
+          className="max-w-[18ch] font-display text-m-title sm:text-[clamp(1.9rem,4.6vw,4rem)] font-medium leading-[1.08] tracking-[-0.015em] text-parchment lg:max-w-[24ch]"
         >
           Abhirupa writes about designing and building frontends for{' '}
           <EmberPhrase text="AI agents" className="pr-[0.04em] font-semibold italic" />.

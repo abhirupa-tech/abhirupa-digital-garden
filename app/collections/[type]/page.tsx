@@ -182,7 +182,7 @@ export default async function CollectionPage({ params }: { params: Promise<PageP
           <h1 className="mt-5 font-display text-section font-medium leading-[1.05] text-parchment">
             {title}
           </h1>
-          <p className="mt-5 font-body text-lg leading-relaxed text-parchment-muted md:text-xl">
+          <p className="mt-4 font-body text-m-sub leading-normal text-parchment-muted sm:text-lg md:text-xl">
             {lede}
           </p>
           <p className="mt-4 font-rounded text-base font-light leading-relaxed text-parchment-faint">

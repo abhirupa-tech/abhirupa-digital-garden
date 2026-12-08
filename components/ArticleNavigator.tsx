@@ -127,7 +127,7 @@ export function ArticleNavigator() {
                 jump(s.id);
               }}
               className={`group relative block rounded-md transition-colors duration-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-rust/50 ${
-                variant === 'rail' ? 'py-1.5 pl-4 pr-1 text-[0.84rem] leading-snug' : 'py-2.5 pl-4 pr-2 text-base'
+                variant === 'rail' ? 'py-1.5 pl-4 pr-1 text-m-sub sm:text-[0.84rem] leading-snug' : 'py-2.5 pl-4 pr-2 text-base'
               } font-rounded ${
                 isActive ? 'text-rust-deep dark:text-rust-soft' : 'text-parchment-muted hover:text-parchment'
               }`}
@@ -207,7 +207,7 @@ export function ArticleNavigator() {
                 />
               </svg>
               <span className="min-w-0 flex-1">
-                <span className="block font-rounded text-[0.65rem] uppercase tracking-label text-white/70">
+                <span className="block font-rounded text-m-label sm:text-[0.65rem] uppercase tracking-label text-white/70">
                   In this piece · {pct}%
                 </span>
                 <span className="block truncate font-rounded text-sm">{current?.text ?? sections[0].text}</span>

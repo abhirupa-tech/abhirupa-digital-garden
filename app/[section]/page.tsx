@@ -152,7 +152,7 @@ export default async function SectionPage({ params }: { params: Promise<PagePara
           <h1 className="mt-4 font-display text-section font-medium leading-[1.05] text-parchment">
             {zone.title}
           </h1>
-          <p className="mt-3 font-rounded text-lg font-light leading-snug text-parchment-muted">
+          <p className="mt-3 font-rounded text-m-sub font-light leading-snug text-parchment-muted sm:text-lg">
             {zone.blurb}
           </p>
           <p className="label mt-4 text-parchment-faint">

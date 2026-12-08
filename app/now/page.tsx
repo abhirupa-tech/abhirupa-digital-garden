@@ -47,7 +47,7 @@ export default async function NowPage() {
           <h1 className="mt-4 font-display text-section font-medium leading-[1.05] text-parchment">
             What I&rsquo;m doing now
           </h1>
-          <p className="mt-5 font-rounded text-lg leading-relaxed text-secondary-text md:text-xl">
+          <p className="mt-4 font-rounded text-m-sub leading-snug text-secondary-text sm:text-base md:text-lg">
             A short, dated log of what I&rsquo;m working on, writing and thinking about,
             updated every month or two.
           </p>

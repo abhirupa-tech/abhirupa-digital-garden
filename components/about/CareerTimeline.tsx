@@ -195,7 +195,7 @@ export function CareerTimeline() {
             {/* Year — a small sticker pinned over the card's top-right corner */}
             <motion.span
               variants={badgeVariants}
-              className="absolute -top-3 right-4 rounded-md px-2.5 py-1 font-rounded text-[0.75rem] font-bold text-parchment shadow-[0_1px_2px_rgba(20,18,16,0.08),0_4px_10px_-4px_rgba(20,18,16,0.2)]"
+              className="absolute -top-3 right-4 rounded-md px-2.5 py-1 font-rounded text-m-label sm:text-[0.75rem] font-bold text-parchment shadow-[0_1px_2px_rgba(20,18,16,0.08),0_4px_10px_-4px_rgba(20,18,16,0.2)]"
               style={{ backgroundColor: 'color-mix(in srgb, var(--tint) 32%, var(--c-primary-bg))' }}
             >
               {e.year}
@@ -204,17 +204,17 @@ export function CareerTimeline() {
             {/* Company | context — one quiet line */}
             <p
               title={`${e.company} | ${e.context}`}
-              className="truncate pl-4 font-rounded text-[0.78rem] font-normal text-parchment-muted"
+              className="truncate pl-4 font-rounded text-m-label sm:text-[0.78rem] font-normal text-parchment-muted"
             >
               {e.company}
               <span aria-hidden="true" className="mx-1.5 text-parchment-faint/60">|</span>
               {e.context}
             </p>
 
-            <h3 className="mt-3 pl-4 font-rounded text-[0.95rem] font-bold leading-snug text-parchment">
+            <h3 className="mt-3 pl-4 font-rounded text-m-sub sm:text-[0.95rem] font-bold leading-snug text-parchment">
               {e.title}
             </h3>
-            <p className="mt-2 pl-4 font-rounded text-[0.875rem] font-normal leading-relaxed text-parchment-muted">
+            <p className="mt-2 pl-4 font-rounded text-m-sub sm:text-[0.875rem] font-normal leading-relaxed text-parchment-muted">
               {e.detail}
             </p>
 
@@ -222,7 +222,7 @@ export function CareerTimeline() {
               {e.stack.map((tech) => (
                 <li
                   key={tech}
-                  className="rounded-full bg-sunset/15 px-2.5 py-0.5 font-rounded text-[0.75rem] font-semibold text-highlight-strong"
+                  className="rounded-full bg-sunset/15 px-2.5 py-0.5 font-rounded text-m-label sm:text-[0.75rem] font-semibold text-highlight-strong"
                 >
                   {tech}
                 </li>
@@ -230,7 +230,7 @@ export function CareerTimeline() {
             </ul>
 
             <div className="mt-auto flex items-end pr-10 pt-3">
-              <span className="inline-flex items-center gap-1 font-rounded text-[0.78rem] font-semibold text-parchment-muted">
+              <span className="inline-flex items-center gap-1 font-rounded text-m-label sm:text-[0.78rem] font-semibold text-parchment-muted">
                 <Glyph name="pin" className="h-3.5 w-3.5 text-sunset" />
                 {e.location}
               </span>

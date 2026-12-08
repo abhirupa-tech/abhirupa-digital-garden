@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState, useSyncExternalStore } from 'react';
+import { BlockCardMobile } from './BlockCardMobile';
 
 export type WritingItem = {
   href: string;
@@ -61,7 +62,7 @@ function Kicker({ children }: { children: React.ReactNode }) {
 function CardFooter({ item, rule }: { item: WritingItem; rule?: boolean }) {
   return (
     <footer
-      className={`mt-auto flex justify-between gap-3 pt-3.5 font-rounded text-[0.8125rem] font-medium opacity-80 ${
+      className={`mt-auto flex justify-between gap-3 pt-3.5 font-rounded text-m-sub sm:text-[0.8125rem] font-medium opacity-80 ${
         rule ? 'border-t border-current/15' : ''
       }`}
     >
@@ -87,7 +88,7 @@ function Card({ item, tone }: { item: WritingItem; tone: string }) {
         <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(20,10,5,.62)_0%,rgba(20,10,5,.12)_45%,rgba(20,10,5,.55)_100%)]" />
         <span className="relative flex h-full flex-col">
           <Kicker>{item.dateLabel}</Kicker>
-          <h2 className="mt-2.5 font-display text-[2.25rem] font-semibold leading-[1.02] tracking-[-0.01em] [font-variation-settings:'opsz'_120,'SOFT'_50]">
+          <h2 className="mt-2.5 font-display text-m-title sm:text-[2.25rem] font-semibold leading-[1.02] tracking-[-0.01em] [font-variation-settings:'opsz'_120,'SOFT'_50]">
             {item.title}
           </h2>
           <CardFooter item={item} />
@@ -100,7 +101,7 @@ function Card({ item, tone }: { item: WritingItem; tone: string }) {
     return (
       <a href={item.href} className={`${CARD} aspect-[4/5] ${tone}`}>
         <Kicker>{item.dateLabel}</Kicker>
-        <h2 className="mt-2.5 font-display text-[1.5625rem] font-semibold leading-[1.15] tracking-[-0.01em] [font-variation-settings:'opsz'_48,'SOFT'_50]">
+        <h2 className="mt-2.5 font-display text-m-heading sm:text-[1.5625rem] font-semibold leading-[1.15] tracking-[-0.01em] [font-variation-settings:'opsz'_48,'SOFT'_50]">
           {item.title}
         </h2>
         <div className="-mx-[26px] mt-[18px] min-h-0 flex-1 overflow-hidden">
@@ -117,11 +118,11 @@ function Card({ item, tone }: { item: WritingItem; tone: string }) {
   return (
     <a href={item.href} className={`${CARD} ${tone}`}>
       <Kicker>{item.dateLabel}</Kicker>
-      <h2 className="mt-2.5 font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.01em] [font-variation-settings:'opsz'_96,'SOFT'_30] sm:text-[2.125rem]">
+      <h2 className="mt-2.5 font-display text-m-title font-semibold leading-[1.05] tracking-[-0.01em] [font-variation-settings:'opsz'_96,'SOFT'_30] sm:text-[2.125rem]">
         {item.title}
       </h2>
       {item.description && (
-        <p className="mt-3.5 line-clamp-3 font-rounded text-[0.9375rem] leading-normal opacity-85">
+        <p className="mt-3.5 line-clamp-3 font-rounded text-m-sub sm:text-[0.9375rem] leading-normal opacity-85">
           {item.description}
         </p>
       )}
@@ -147,7 +148,7 @@ function FilterLink({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`font-rounded text-[0.9375rem] font-medium underline-offset-[6px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight ${
+      className={`font-rounded text-m-sub sm:text-[0.9375rem] font-medium underline-offset-[6px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight ${
         active
           ? 'text-parchment underline decoration-highlight decoration-2'
           : 'text-parchment-muted hover:text-parchment'
@@ -298,33 +299,45 @@ export function WritingIndex({
         </p>
       )}
 
-      {cols === 0 ? (
-        // Pre-hydration fallback: same cards in a grid, top-aligned.
-        <ol className="mt-7 grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((item) => (
-            <li key={item.href} className="flex [&>a]:w-full">
-              <Card item={item} tone={toneOf.get(item.href) ?? ''} />
-            </li>
-          ))}
-        </ol>
-      ) : (
-        // Masonry bento: cards dealt round-robin into columns, so the newest
-        // still run left to right across the top, and each column stacks
-        // its cards at their own heights with no gaps.
-        <div className="mt-7 flex items-start gap-4">
-          {Array.from({ length: cols }, (_, c) => (
-            <ol key={c} className="flex min-w-0 flex-1 flex-col gap-4">
-              {shown
-                .filter((_, i) => i % cols === c)
-                .map((item) => (
-                  <li key={item.href} className="flex [&>a]:w-full">
-                    <Card item={item} tone={toneOf.get(item.href) ?? ''} />
-                  </li>
-                ))}
-            </ol>
-          ))}
-        </div>
-      )}
+      {/* Phones: one column of uniform BlockCardMobile cards. */}
+      <ol className="mt-6 flex flex-col gap-4 sm:hidden">
+        {shown.map((item) => (
+          <li key={item.href}>
+            <BlockCardMobile item={item} tone={toneOf.get(item.href) ?? ''} />
+          </li>
+        ))}
+      </ol>
+
+      {/* sm and up: the format-styled masonry bento. */}
+      <div className="hidden sm:block">
+        {cols === 0 ? (
+          // Pre-hydration fallback: same cards in a grid, top-aligned.
+          <ol className="mt-7 grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {shown.map((item) => (
+              <li key={item.href} className="flex [&>a]:w-full">
+                <Card item={item} tone={toneOf.get(item.href) ?? ''} />
+              </li>
+            ))}
+          </ol>
+        ) : (
+          // Masonry bento: cards dealt round-robin into columns, so the newest
+          // still run left to right across the top, and each column stacks
+          // its cards at their own heights with no gaps.
+          <div className="mt-7 flex items-start gap-4">
+            {Array.from({ length: cols }, (_, c) => (
+              <ol key={c} className="flex min-w-0 flex-1 flex-col gap-4">
+                {shown
+                  .filter((_, i) => i % cols === c)
+                  .map((item) => (
+                    <li key={item.href} className="flex [&>a]:w-full">
+                      <Card item={item} tone={toneOf.get(item.href) ?? ''} />
+                    </li>
+                  ))}
+              </ol>
+            ))}
+          </div>
+        )}
+      </div>
       {shown.length === 0 && (
         <p className="mt-10 font-rounded text-parchment-muted">Nothing matches both filters yet.</p>
       )}

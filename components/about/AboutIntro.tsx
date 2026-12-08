@@ -29,7 +29,7 @@ export function AboutIntro() {
       </Reveal>
 
       <Reveal delay={0.12} from="left" className="mt-9 max-w-xl">
-        <p className="font-rounded text-[calc(1.25rem_-_1pt)] leading-relaxed sm:text-[1.25rem] text-parchment/85">
+        <p className="font-rounded text-m-body leading-relaxed sm:text-[1.25rem] text-parchment/85">
           I&rsquo;m <span className="font-medium text-parchment">Abhirupa Mitra</span> —
           I build the user experience for agentic solutions: the surfaces where AI
           agents do real work and people stay in control. At Slack, I&rsquo;m on the
@@ -40,7 +40,7 @@ export function AboutIntro() {
       </Reveal>
 
       <Reveal delay={0.2} from="left" className="mt-6 max-w-xl">
-        <p className="font-rounded text-[calc(1.25rem_-_1pt)] leading-relaxed sm:text-[1.25rem] text-parchment-muted">
+        <p className="font-rounded text-m-body leading-relaxed sm:text-[1.25rem] text-parchment-muted">
           My work lives on the surfaces where agents reason out loud, pause, and
           hand control back to a person. I treat the model as a material and start,
           always, from the human on the other side of the screen.
@@ -61,7 +61,7 @@ export function AboutIntro() {
                 className="h-7 w-7 text-sunset transition-transform duration-300 group-hover:-rotate-6"
               />
               <span className="mt-3 block font-display text-xs text-sunset/70 tabular-nums">{f.k}</span>
-              <span className="mt-0.5 block font-rounded text-[1.02rem] font-medium leading-tight text-parchment">
+              <span className="mt-0.5 block font-rounded text-m-body sm:text-[1.02rem] font-medium leading-tight text-parchment">
                 {f.label}
               </span>
             </li>

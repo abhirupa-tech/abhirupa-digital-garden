@@ -15,7 +15,7 @@ type QuoteProps = {
  */
 export function Quote({ children, attribution }: QuoteProps) {
   return (
-    <blockquote className="my-8 border-l-2 border-parchment/20 pl-5 font-rounded text-[1.45rem] font-normal leading-[1.45] text-parchment-muted sm:my-12 sm:pl-7 md:text-[1.75rem] [&_p]:mb-0 [&_p]:font-rounded [&_p]:text-[1.45rem] [&_p]:font-normal [&_p]:leading-[1.45] [&_p]:text-parchment-muted md:[&_p]:text-[1.75rem]">
+    <blockquote className="my-8 border-l-2 border-parchment/20 pl-5 font-rounded text-m-body sm:text-[1.45rem] font-normal leading-[1.45] text-parchment-muted sm:my-12 sm:pl-7 md:text-[1.75rem] [&_p]:mb-0 [&_p]:font-rounded [&_p]:text-m-body sm:[&_p]:text-[1.45rem] [&_p]:font-normal [&_p]:leading-[1.45] [&_p]:text-parchment-muted md:[&_p]:text-[1.75rem]">
       {children}
       {attribution && (
         <cite className="mt-4 block font-rounded text-base not-italic text-parchment-faint">
