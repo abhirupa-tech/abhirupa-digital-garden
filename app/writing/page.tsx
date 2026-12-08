@@ -110,7 +110,7 @@ export default function WritingPage() {
           <span className="font-rounded text-xs font-semibold uppercase tracking-[0.14em] text-parchment-muted">
             Essays · Guides · Playbooks · {items.length} pieces
           </span>
-          <h1 className="mt-3.5 font-display text-[3.6rem] font-semibold leading-[0.95] tracking-[-0.02em] text-parchment [font-variation-settings:'opsz'_144,'SOFT'_50] sm:text-[4.5rem] lg:text-[6rem]">
+          <h1 className="mt-4 font-display text-section font-medium leading-[1.05] text-parchment">
             Writing,{' '}
             <em className="font-normal italic text-highlight">out loud.</em>
           </h1>
