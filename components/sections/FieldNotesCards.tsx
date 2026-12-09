@@ -17,8 +17,8 @@ import { toWritingItem } from '@/lib/writing';
  */
 export function FieldNotesCards({ zone, entries }: { zone: Zone; entries: ContentEntry[] }) {
   // Entries arrive newest-first (getSectionEntries), so the latest post leads;
-  // the home preview shows the six most recent.
-  const items = entries.slice(0, 6);
+  // the home preview shows the five most recent.
+  const items = entries.slice(0, 5);
   return (
     <div>
       <SectionHeader zone={zone} from="right" />
