@@ -28,49 +28,44 @@ export function FieldNotesCards({ zone, entries }: { zone: Zone; entries: Conten
         <FieldNotesSwipe items={items.map(toWritingItem)} />
       </div>
 
-      {/* sm and up: the split cards. */}
-      <div className="mt-9 hidden space-y-5 sm:block">
+      {/* sm and up: padded rows with an inset cover. */}
+      <div className="mt-9 hidden space-y-4 sm:block">
         {items.map((entry, i) => (
           <Reveal from="right" delay={0.08 * i} key={entry.slug} as="article">
             <a
               href={`/${entry.section}/${entry.slug}/`}
-              // Minimalist row: a thin hairline frame with the cover flush to the
-              // edge — no inner padding on the image, so it reads as one clean tile.
-              // A fixed height (with the title and summary clamped to two lines
-              // each) keeps every card the same size whatever its text length.
-              // Border warms to rust on hover.
-              className="group flex min-h-[7.5rem] items-stretch sm:h-[9.5rem] sm:min-h-0 overflow-hidden rounded-xl border border-black/[0.12] bg-[#fcfbf8]/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-highlight/60 hover:bg-white hover:shadow-sm dark:border-white/[0.08] dark:bg-white/[0.035] dark:hover:border-highlight/60 dark:hover:bg-white/[0.06]"
+              // A soft, padded row: the cover inset with its own rounded frame on
+              // the left, then type · date, the title and the full summary. The
+              // card sizes to its text. Hover warms the fill to peach and the
+              // border and title to rust.
+              className="group flex items-center gap-5 rounded-2xl border border-black/[0.08] bg-[#fffcf1] p-3 shadow-[0_1px_2px_rgba(60,40,20,0.05)] transition-colors duration-300 hover:border-highlight/45 hover:bg-[#fbebdf] md:gap-6 dark:border-white/[0.08] dark:bg-white/[0.035] dark:hover:border-highlight/50 dark:hover:bg-[#2a1d15]"
             >
-              {/* Left — the cover image, flush to the card edge. A near-square
-                  width paired with the row-height stretch keeps it roughly 1:1. */}
-              <div className="w-2/5 shrink-0 overflow-hidden md:w-1/4">
+              <div className="aspect-[4/3] w-[38%] shrink-0 overflow-hidden rounded-xl border border-black/[0.06] md:w-[34%] dark:border-white/[0.06]">
                 {entry.cover ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={cloudinaryUrl(entry.cover, { width: 800 })}
                     alt={entry.title}
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
                 ) : (
                   <div className="h-full w-full bg-linear-to-br from-sand-deep via-sand to-sand-soft" />
                 )}
               </div>
 
-              {/* Right — the writing */}
-              <div className="flex min-w-0 flex-1 flex-col justify-center px-3 py-3 sm:px-4 sm:py-2">
+              <div className="min-w-0 flex-1 py-1 pr-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <TypeBadge type={entry.type} />
                   {entry.date && (
                     <time className="label text-parchment-faint">{formatDate(entry.date)}</time>
                   )}
                 </div>
-                <h3 className="mt-1.5 t-home-title sm:line-clamp-2 text-parchment transition-colors duration-300 group-hover:text-highlight">
+                <h3 className="mt-2.5 t-home-title text-parchment transition-colors duration-300 group-hover:text-highlight-strong dark:group-hover:text-highlight">
                   {entry.title}
                 </h3>
                 {entry.description && (
-                  <p className="mt-1.5 line-clamp-2 hidden t-card-sub text-parchment/80 sm:block">
-                    {entry.description}
-                  </p>
+                  <p className="mt-1.5 line-clamp-3 t-card-sub text-secondary-text">{entry.description}</p>
                 )}
               </div>
             </a>
