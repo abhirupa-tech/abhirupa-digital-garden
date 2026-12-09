@@ -35,12 +35,12 @@ export function FieldNotesCards({ zone, entries }: { zone: Zone; entries: Conten
             <a
               href={`/${entry.section}/${entry.slug}/`}
               // A soft, padded row: the cover inset with its own rounded frame on
-              // the left, then type · date, the title and the full summary. The
-              // card sizes to its text. Hover warms the fill to peach and the
+              // the left, then type · date, the title and a two-line summary. The
+              // text sets the card height and the cover stretches to match it. Hover warms the fill to peach and the
               // border and title to rust.
-              className="group flex items-center gap-5 rounded-2xl border border-black/[0.08] bg-[#fffcf1] p-3 shadow-[0_1px_2px_rgba(60,40,20,0.05)] transition-colors duration-300 hover:border-highlight/45 hover:bg-[#fbebdf] md:gap-6 dark:border-white/[0.08] dark:bg-white/[0.035] dark:hover:border-highlight/50 dark:hover:bg-[#2a1d15]"
+              className="group flex items-stretch gap-4 rounded-2xl border border-black/[0.08] bg-[#fffcf1] p-2.5 shadow-[0_1px_2px_rgba(60,40,20,0.05)] transition-colors duration-300 hover:border-highlight/45 hover:bg-[#fbebdf] md:gap-5 dark:border-white/[0.08] dark:bg-white/[0.035] dark:hover:border-highlight/50 dark:hover:bg-[#2a1d15]"
             >
-              <div className="aspect-[4/3] w-[38%] shrink-0 overflow-hidden rounded-xl border border-black/[0.06] md:w-[34%] dark:border-white/[0.06]">
+              <div className="min-h-[6.5rem] w-[30%] shrink-0 overflow-hidden rounded-xl border border-black/[0.06] md:w-[28%] dark:border-white/[0.06]">
                 {entry.cover ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -54,18 +54,18 @@ export function FieldNotesCards({ zone, entries }: { zone: Zone; entries: Conten
                 )}
               </div>
 
-              <div className="min-w-0 flex-1 py-1 pr-2">
+              <div className="flex min-w-0 flex-1 flex-col justify-center py-1.5 pr-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <TypeBadge type={entry.type} />
                   {entry.date && (
                     <time className="label text-parchment-faint">{formatDate(entry.date)}</time>
                   )}
                 </div>
-                <h3 className="mt-2.5 t-home-title text-parchment transition-colors duration-300 group-hover:text-highlight-strong dark:group-hover:text-highlight">
+                <h3 className="mt-1.5 line-clamp-2 t-home-title text-parchment transition-colors duration-300 group-hover:text-highlight-strong dark:group-hover:text-highlight">
                   {entry.title}
                 </h3>
                 {entry.description && (
-                  <p className="mt-1.5 line-clamp-3 t-card-sub text-secondary-text">{entry.description}</p>
+                  <p className="mt-1 line-clamp-2 t-card-sub leading-snug text-secondary-text">{entry.description}</p>
                 )}
               </div>
             </a>
