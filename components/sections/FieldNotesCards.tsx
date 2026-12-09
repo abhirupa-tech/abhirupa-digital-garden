@@ -35,12 +35,15 @@ export function FieldNotesCards({ zone, entries }: { zone: Zone; entries: Conten
             <a
               href={`/${entry.section}/${entry.slug}/`}
               // A soft, padded row: the cover inset with its own rounded frame on
-              // the left, then type · date, the title and a two-line summary. The
-              // text sets the card height and the cover stretches to match it. Hover warms the fill to peach and the
+              // the left, then type · date, the title and a two-line summary. Title and
+              // summary are clamped to two lines each, and the text column has a
+              // fixed minimum height (badge row + 2 + 2 lines), so every card is
+              // the same height; short text leaves its spare space at the bottom,
+              // and the cover stretches to fill the card. Hover warms the fill to peach and the
               // border and title to rust.
               className="group flex items-stretch gap-4 rounded-2xl border border-black/[0.08] bg-[#fffcf1] p-2.5 shadow-[0_1px_2px_rgba(60,40,20,0.05)] transition-colors duration-300 hover:border-highlight/45 hover:bg-[#fbebdf] md:gap-5 dark:border-white/[0.08] dark:bg-white/[0.035] dark:hover:border-highlight/50 dark:hover:bg-[#2a1d15]"
             >
-              <div className="min-h-[6.5rem] w-[30%] shrink-0 overflow-hidden rounded-xl border border-black/[0.06] md:w-[28%] dark:border-white/[0.06]">
+              <div className="w-[30%] shrink-0 overflow-hidden rounded-xl border border-black/[0.06] md:w-[28%] dark:border-white/[0.06]">
                 {entry.cover ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -54,7 +57,7 @@ export function FieldNotesCards({ zone, entries }: { zone: Zone; entries: Conten
                 )}
               </div>
 
-              <div className="flex min-w-0 flex-1 flex-col justify-center py-1.5 pr-2">
+              <div className="flex min-h-[8.375rem] min-w-0 flex-1 flex-col py-1 pr-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <TypeBadge type={entry.type} />
                   {entry.date && (
