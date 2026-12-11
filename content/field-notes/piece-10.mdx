@@ -75,7 +75,13 @@ There are four principles I'd want this system to follow:
 4. **Self-learning:** The system should learn from its executions and use those
    signals to improve subsequent runs.
 
-This is highly inspired by a very interesting talk by Emil Eifrem (Neo4j).
+This is highly inspired by this very interesting talk by Emil Eifrem (Neo4j).
+
+<Video
+  id="VGN22pPpb-8"
+  title="Thinner Agents on a Smarter Substrate: The Ontology-based Semantic Layer - Emil Eifrem, Neo4j"
+  caption="Thinner Agents on a Smarter Substrate: The Ontology-based Semantic Layer, by Emil Eifrem (Neo4j)"
+/>
 
 ## Building the ontology-focused semantic layer
 
@@ -93,3 +99,64 @@ knowledge graphs and ontology, is to think about this in three layers.
 You could use **Neo4j along with LangGraph** to construct this ontology-based
 semantic layer, with the graph representing the relationships between concepts
 and the agentic workflow using that structured context during execution.
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:2000/1*06NGZ7eB2Ea7WXvXa-zJnw.png"
+  alt="Diagram of the ontology-based semantic layer: business ontology, technical ontology and execution traces"
+/>
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:2000/1*hwrWLw69ld8vZoW3EpqWkQ.png"
+  alt="Diagram of how Neo4j and LangGraph work together in the semantic layer"
+/>
+
+## How do you build this semantic ontology layer?
+
+Model it as a property graph in Neo4j with three families of labelled nodes:
+business (e.g. `Concept`, `Alias`), technical (e.g. `Service`, `Repo`,
+`Table`) and traces (`Run`).
+
+Every edge carries `source`, `createdBy`, `confidence` and `validFrom`.
+
+This is how you build it:
+
+1. **Start with real questions.** Collect 10 to 20 questions people ask.
+   Extract the key terms and how they relate. An LLM can propose them, and a
+   human approves.
+2. **Pull in the technical facts.** Load them from systems of record such as
+   the service catalog, `CODEOWNERS` and deploy events. Use idempotent `MERGE`
+   on stable IDs, so re-running never creates duplicates.
+3. **Connect the layers.** Add `MAPS_TO` edges, starting with obvious aliases.
+4. **Wire the agent in LangGraph.** Resolve the term, trying alias lookup first
+   and embedding similarity as a fallback. Traverse two or three hops, fetch
+   the data, and answer citing each edge's source. Then write a `Run`. Treat a
+   weak fallback match as low confidence and ask instead of guessing.
+5. **Freeze the question set.** Use it as a baseline and compare answers with
+   and without the graph.
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:2000/1*qV95FQXVvTO755ns17vggw.png"
+  alt="Diagram of the steps for building the semantic ontology layer"
+/>
+
+## How do you maintain the ontology as your engineering organisation, systems and terminology evolve?
+
+Treat it as code plus a data pipeline. Re-sync the technical layer from source
+systems through webhooks plus a nightly reconcile job. This is going to be
+expensive, just a heads-up though.
+
+Version the business layer in git (YAML or Cypher migrations) with domain
+owners as reviewers, so a terminology change is a pull request. I push to
+master because the one I'm working on is not that extensive, so I don't want
+reviews to be a bottleneck.
+
+Every time this async job runs, we detect drift with scheduled queries for:
+
+- orphan nodes
+- technical entities with no `MAPS_TO` edge
+- edges whose `lastVerified` is older than N days
+- aliases with zero hits
+
+Terms the agent couldn't resolve, pulled from traces, feed a review backlog.
+Run the frozen evaluation set in CI on every ontology change, so a bad edit
+fails before it reaches the agent.
