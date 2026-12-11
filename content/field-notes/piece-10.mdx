@@ -1,0 +1,95 @@
+---
+title: "How to Make Your Agents Smarter — A Fun Introduction to Ontology"
+slug: "make-agents-smarter-introduction-to-ontology"
+section: "field-notes"
+type: "Guide"
+description: "Understand how ontology, semantic models, and knowledge graphs help AI agents build context, reduce hallucinations, and make smarter decisions."
+tags: ["Agentic AI", "Large Language Models", "Software Engineering", "Artificial Intelligence"]
+date: "2026-12-11"
+cover: "https://miro.medium.com/v2/resize:fit:1400/1*R5qwd6-OI5sgDHWBIvQLEA.png"
+coverAlt: "How to make your agents smarter: a fun introduction to ontology"
+aspect: "wide"
+draft: false
+---
+
+You walk into your coffee shop every day at 9 a.m. and ask for your usual: a
+cold brew with vanilla protein cold foam. The shop has an agent that knows you
+well.
+
+One Friday, you're so busy thinking about your meetings that you just say,
+"Get me a coffee." The agent hears the generic word "coffee" and hands you a
+cappuccino.
+
+That's not what you wanted. You wanted your usual.
+
+> So how do you fix it? This is where ontology comes in.
+
+**Ontology is *a semantic model that gives agents a shared understanding of
+different concepts, their relationships and the rules around them*.** It gives
+the agent context that is specific to you as an individual, or specific to the
+team you're working with.
+
+The facts that use that vocabulary, like "Abhirupa most often orders cold brew
+with vanilla protein cold foam," live in a knowledge graph. Together they give
+the agent context specific to you, or to the team you work with. When I say
+"coffee," the agent can resolve that generic word to my usual order because it
+follows the relationships.
+
+This matters most when you build context-aware agents for a team. Adding
+semantics helps the agent interpret requests even when no single data point
+spells out everything you meant.
+
+It can help reduce hallucinations and context drift, though you should measure
+that instead of assuming it.
+
+One caution: inferring from relationships is also where agents can go wrong. A
+good agent keeps track of which facts were stated and which were inferred, and
+asks when the match is weak. If I say "coffee" and the agent isn't sure, "Your
+usual cold brew?" beats a guess.
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:1400/1*eq1R6ZPfhOAM6Lm0CDaDxA.png"
+  alt="Illustration of ontology and a knowledge graph giving an agent context"
+/>
+
+## Now, let's take this a step further. How can you leverage this to build an agentic memory?
+
+Suppose you're trying to build a second brain for your engineering team.
+That's where you'd want to introduce an ontology-based semantic layer into this
+architecture.
+
+You can use a database as an agentic memory as well. So the question becomes,
+where does ontology fit into this architecture? Can it act as a semantic layer,
+or even as a form of agentic graph memory, to make your second brain more
+intelligent?
+
+There are four principles I'd want this system to follow:
+
+1. **Discovery:** The agent should be able to discover relevant information
+   through the relationships between concepts.
+2. **Trust:** The agent should have a structured understanding of where
+   information comes from and how different pieces of knowledge relate to each
+   other.
+3. **DRY (Don't Repeat Yourself):** Information and relationships should be
+   reusable across different agentic workflows.
+4. **Self-learning:** The system should learn from its executions and use those
+   signals to improve subsequent runs.
+
+This is highly inspired by a very interesting talk by Emil Eifrem (Neo4j).
+
+## Building the ontology-focused semantic layer
+
+One interesting architectural direction, inspired by Neo4j's approach to
+knowledge graphs and ontology, is to think about this in three layers.
+
+1. **Business-facing ontology.** The language people use: terms, concepts and
+   relationships. An engineer says "checkout." They don't say `pay-gateway`.
+2. **Technical ontology.** How systems represent things: schemas, IDs, repos,
+   tables. The two layers must map to each other, so a request in business
+   language can reach the technical data it needs.
+3. **Execution traces.** A record of every agent run, which becomes the signal
+   for self-learning.
+
+You could use **Neo4j along with LangGraph** to construct this ontology-based
+semantic layer, with the graph representing the relationships between concepts
+and the agentic workflow using that structured context during execution.
