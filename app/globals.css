@@ -487,30 +487,8 @@
     }
   }
 
-  /* Ultrawide / XXL monitors (~30"+, 2560px viewports and up). Everything on
-     the site is rem-based off the root font-size, so adding two typographic
-     points here enlarges every size at once — headings, body, labels — so the
-     page fills a 30"+ display comfortably instead of reading small across the
-     extra width. Layers on top of the macOS bump above via calc(). */
-  @media (min-width: 160rem) {
-    html {
-      font-size: calc(100% + 2pt);
-    }
-    html[data-platform='mac'] {
-      font-size: calc(106% + 2pt);
-    }
-  }
-
-  /* Widest displays (~34"+ ultrawide, 3440px viewports and up) grow a touch
-     more — four points over the base instead of two. */
-  @media (min-width: 215rem) {
-    html {
-      font-size: calc(100% + 4pt);
-    }
-    html[data-platform='mac'] {
-      font-size: calc(106% + 4pt);
-    }
-  }
+  /* Large and ultrawide monitors (2560px+, 3440px+) keep the base type
+     scale: an earlier +2pt / +4pt bump read overwhelmingly big there. */
 
   body {
     @apply font-body text-parchment antialiased;
