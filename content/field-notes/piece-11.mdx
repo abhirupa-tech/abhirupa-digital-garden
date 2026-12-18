@@ -1,0 +1,230 @@
+---
+title: "Understanding Token Efficiency: I Ran Out of Claude Tokens in 3 Days, So I Rebuilt How My Agents Work"
+slug: "token-efficiency-rebuilt-how-my-agents-work"
+section: "field-notes"
+type: "Essay"
+description: "How scheduled AI agents burned my Claude Pro quota in 3 days, and how model routing, manual triggers and Freehand-style meters cut token usage by 90%."
+tags: ["AI Agents", "Artificial Intelligence", "Data Science", "Programming"]
+date: "2026-12-18"
+cover: "https://miro.medium.com/v2/resize:fit:2000/1*5MN-brdTX0yek_EeVb5jtw.png"
+coverAlt: "Understanding token efficiency: I ran out of Claude tokens in 3 days, so I rebuilt how my agents work"
+aspect: "wide"
+draft: false
+---
+
+I am subscribed to Claude Pro, and I thought it was a good enough plan for
+irregular, recreational use for a software developer. *Boy, I was wrong!*
+
+I had this ingenious idea of building a **LinkedIn dashboard for my career and
+personal branding (I know! Everybody is doing it now)**. It ran 10 workflows.
+One collected impactful LinkedIn posts. Another highlighted the posts where a
+comment from me would get more attention, views and impressions, and a third
+gave me nudges on what is happening in artificial intelligence, with learning
+material I could read and then talk about on LinkedIn.
+
+*And most of them ran as scheduled jobs, whether or not I needed them.*
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:1400/0*cJIp2H1GPVczz3Yp"
+  alt="Conceptual image of a user's Claude Pro plan running out of token limits"
+  caption="Conceptual image of a user's Claude Pro running out of token limits"
+/>
+
+**What I did not realise was how hard these workflows were hogging my Claude
+usage. I ran out within 3 days, and little did I know how the next 4 days would
+go.**
+
+## I ran out of Claude tokens by the third day
+
+By the end of the third day, the usage progress bar kept filling up, and then
+it just blocked me from even sending messages to Claude.
+
+I needed code to be run and my regular dashboard workflows to keep going, and
+my LinkedIn posts still had to be scheduled. But everything was down, because
+Claude barred me from using it for the next 4 days.
+
+Right now, you feel crippled if you don't have an AI at hand. So I was
+determined this mess needed to be fixed.
+
+## I analysed my token usage and these were what ate up my tokens the most
+
+Now, I had started the week with a stack of timed agents: a nudge every
+morning, a reply monitor, 3 comment checks a day, a speaking pass and a nightly
+sync.
+
+Several comment checks did nothing at all because Chrome was closed, and each
+one still opened a fresh session and read a long rules file.
+
+My estimate puts that setup at roughly 55 to 65 credits a day on busy days,
+which is about 30% of my entire weekly limit. On top of that, every workflow
+ran on my default model, Opus 5.5, and every query was using about 1% of my
+usage. That is a massive amount, and I could not afford it.
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:1400/1*NoHVAKUKK6f-CEwmcENeWg.png"
+  alt="Breakdown of daily token usage across the scheduled agent workflows"
+/>
+
+### The three root causes why tokens burned down so fast
+
+- **Cold-start & static context amplification:** Stateless cron invocations
+  re-pay prompt-cache misses, system instructions, and full rules files on
+  every run, even when preconditions (like an open Chrome session) fail.
+- **Unthrottled polling / retry loops:** Rigid harnesses (e.g., fixed timeouts
+  and preloaded tool schemas) compound input tokens across turns.
+- **Model-tier mismatch:** Routing deterministic checks, formatting, and
+  scheduling to a flagship reasoning model (Opus 5.5) inflates per-token cost.
+
+## Why harnesses wouldn't help much in this case
+
+Then I read a paper from Microsoft Research,
+[Freehand: The Bitter Lesson Comes to Agent Harnesses](https://arxiv.org/abs/2612.02442).
+
+Its argument is that the more powerful models become, the more the harnesses
+we build on top of them cap what the model can do.
+
+A harness makes a lot of decisions before the model has even seen the task: a
+long system prompt that says how to approach it, dozens of preset tools, fixed
+timeouts, and compaction of the context window at a fixed threshold. For weaker
+models those presets help.
+
+> For frontier models, harnesses hold them back, and what you get is mediocre agentic performance.
+
+### Freehand hands the model three things and leaves every other decision to it
+
+- **A shell:** one bash tool and a prompt of about 200 words that describes the
+  runtime, with no rules. The model sets each command's timeout itself, which
+  stops unnecessary polling on longer tasks.
+- **Memory it manages:** the conversation sits in a file the model can edit, so
+  it decides what is worth keeping in context and what gets pruned, instead of
+  reading the whole thread again and again. Automatic compaction is off by
+  default.
+- **A meter:** after every turn the model sees its context size, tokens, cost
+  and elapsed time. It tells the model where it stands, but it never tells it
+  what to do.
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:1400/1*d7I1fHAksVIqFs4cEv0mdQ.png"
+  alt="Diagram of the Freehand harness: a shell, model-managed memory and a meter"
+/>
+
+Across 11 settings against Codex, Claude Code and Gemini CLI, Freehand scored
+5.1 points higher on average at 49% lower cost. The paper is also clear that
+this holds for frontier models only.
+
+With smaller models the traditional harnesses still did better: with Claude
+Sonnet 5.5 on Terminal-Bench 4, Claude Code scored 41.6% against Freehand's
+34.9%. Freehand is also an alpha with no sandbox, and these are the authors'
+own preprint results.
+
+## Fix 1: Timers became buttons, stop all the automation that I didn't need
+
+I didn't need every workflow running on a schedule, so I turned off
+unnecessary automations and replaced them with manual buttons in my artifacts.
+
+I also gave each task its own small context file so every run only reads what
+it needs.
+
+## Fix 2: Not everything needed Opus 5.5. Pick the right model for each workflow
+
+Next, I audited every workflow and assigned each one to the smallest model that
+could handle it reliably:
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:1400/1*Q7wke0cjlDycoo6ZhcD1LQ.png"
+  alt="Table assigning each workflow to Opus, Sonnet or Haiku"
+/>
+
+- **Opus (2 workflows only):** Reserved for high-reasoning tasks. For example,
+  a learning workflow that analyzes execution traces from past posts to
+  self-improve my nudges, optimizing them toward topics that drive higher
+  engagement and impressions.
+- **Sonnet:** Assigned to mid-tier, structured tasks like data collection and
+  form entry.
+- **Haiku:** Used for routine triggers and lightweight automations. Scheduling
+  a drafted LinkedIn post to the next available Buffer slot is a
+  straightforward, low-reasoning task. It clearly doesn't need Opus.
+
+## Fix 3: Give the model a metric and let the model decide what to prioritize
+
+For my LinkedIn dashboard, I'm experimenting with a
+[Freehand](https://arxiv.org/abs/2612.02442)-style architecture where the host
+enforces a hard **50% weekly quota ceiling**, and the model decides how to
+allocate tokens inside it.
+
+Instead of encoding brittle scheduling heuristics or priority rules in the
+harness, I **give the model a meter**.
+
+> After every turn, the runtime injects raw telemetry (current context size, tokens consumed, cumulative cost, and elapsed time) without prescribing what to do next.
+
+Because the model can inspect both its remaining budget and its own execution
+history, it naturally throttles low-value workflows and defers areas I rarely
+use to stay under the cap.
+
+This keeps the exact boundary the
+[Freehand paper](https://arxiv.org/abs/2612.02442) argues for:
+
+- **Host-enforced boundaries:** Hard permissions and the total token budget
+  ceiling (50% of weekly usage).
+- **Model-driven allocation:** The model reads the meter, manages what stays in
+  context, and chooses what to prioritize, turning resource management into a
+  reasoning decision instead of a hardcoded harness rule.
+
+## Day 1 result: a ~90% drop in daily token burn
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:2000/1*02kiTXLQ6JtwtIHZofjBGA.png"
+  alt="Per-day token consumption metric showing a 90% reduction on the first day"
+  caption="A per day token consumption metric, shows a 90% reduction on the first day of the experimentation"
+/>
+
+Once every timer became a button with its own small context file, and the cheap
+work moved to Haiku and Sonnet, a typical day went from roughly 55 to 65
+credits down to just a handful. These are my own estimates.
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:2000/1*SRThIS773SzcszSivvTIFQ.png"
+  alt="Token usage after the changes"
+/>
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:2000/1*mPFbKjinodyusX274uTw7A.png"
+  alt="Usage dashboard after switching to manual triggers and model routing"
+/>
+
+## Things that I explored, but didn't help much
+
+### The caveman skill (output compression)
+
+[caveman on GitHub](https://github.com/juliusbrussee/caveman)
+
+- Only shrinks **outgoing tokens**; the incoming side requires a separate proxy.
+- Doesn't fit reusable or human-facing outputs where quality and readability
+  matter.
+- Real-world savings are modest (~8% on agent work when applicable);
+  [JetBrains measured](https://blog.jetbrains.com/ai/2026/07/speak-to-ai-agents-like-cavemen-tosave-tokens/)
+  **~8.5% fewer output tokens** and **~10% lower cost** at best. Still worth
+  keeping in your toolkit, just not the main fix.
+
+### Headroom (local context compression)
+
+[Headroom on GitHub](https://github.com/headroomlabs-ai/headroom)
+
+- Built for coding agents: strips repetitive boilerplate from tool outputs,
+  logs, searches, RAG payloads, and conversation history *before* it reaches
+  the model.
+- Runs locally with **retrievable originals**, so the model can fetch the full
+  version whenever it needs it.
+
+Worth trying even though I haven't plugged it into my LinkedIn dashboard yet.
+[barber](https://github.com/NadirRouter/barber) is another solid option in the
+same space.
+
+## What I'd do first
+
+So if your plan runs out before the week does, look at what runs when you
+aren't asking for it, and which model each job is on, before you reach for a
+compression tool.
+
+That is where most of my credits were going. The agent is still in the loop,
+and now it runs when I press the button.
