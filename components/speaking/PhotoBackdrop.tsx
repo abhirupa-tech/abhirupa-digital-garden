@@ -1,6 +1,7 @@
 /**
  * The conference photo behind a dark card: a warm scrim that is solid behind
- * the text on the left and thinner on the right, a bottom fade, and a low
+ * the text on the left and thinner on the right (lighter in the light theme,
+ * so more of the photo shows), a bottom fade, and a low
  * rust glow. Text on top is light (#fbf6f0 / white) in both themes and stays
  * well above 7:1 against the scrim. Put it inside a `relative isolate
  * overflow-hidden` parent with `group` for the hover zoom.
@@ -26,11 +27,11 @@ export function PhotoBackdrop({
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-[#140d09] via-[#140d09]/90 to-[#140d09]/55"
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-[#140d09]/80 via-[#140d09]/60 to-[#140d09]/15 dark:from-[#140d09] dark:via-[#140d09]/90 dark:to-[#140d09]/55"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-[#140d09]/90 via-transparent to-transparent"
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-[#140d09]/70 via-transparent dark:from-[#140d09]/90 to-transparent"
       />
       <div
         aria-hidden="true"
