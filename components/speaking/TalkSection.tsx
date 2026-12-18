@@ -153,12 +153,14 @@ function TheTalk({ talk, paragraphs }: { talk: Talk; paragraphs: string[] }) {
       <Reveal>
         <SectionHead n="01" kicker="The talk" title="Watch the session" />
       </Reveal>
-      <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-10">
-        <Reveal className="min-w-0 lg:col-span-8">
+      {/* The recording floats left on large screens; the abstract wraps beside
+          it and, once it passes the video's height, runs the full width below. */}
+      <div className="mt-8 flow-root">
+        <Reveal className="min-w-0 lg:float-left lg:mr-10 lg:mb-6 lg:w-[66%]">
           <VideoStage talk={talk} />
         </Reveal>
-        <Reveal delay={0.08} className="min-w-0 lg:col-span-4">
-          <div className="border-t border-hairline pt-5 lg:border-t-0 lg:pt-0">
+        <Reveal delay={0.08} className="min-w-0">
+          <div className="mt-8 border-t border-hairline pt-5 lg:mt-0 lg:border-t-0 lg:pt-0">
             <span className="font-rounded text-xs font-semibold uppercase tracking-[0.16em] text-parchment-faint">
               About this talk
             </span>
