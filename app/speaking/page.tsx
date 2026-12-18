@@ -67,7 +67,7 @@ export default function SpeakingPage() {
             </Reveal>
           )}
 
-          {past.length > 0 && (
+          {upcoming.length + past.length > 1 && (
             <section className="mt-12 md:mt-16" aria-labelledby="sessions">
               <Reveal>
                 <div className="flex items-baseline justify-between gap-4">
@@ -75,10 +75,10 @@ export default function SpeakingPage() {
                     id="sessions"
                     className="font-display text-xl font-medium text-parchment md:text-2xl"
                   >
-                    Previous sessions
+                    {upcoming.length > 1 ? "All sessions" : "Previous sessions"}
                   </h2>
                   <span className="font-rounded text-sm text-parchment-muted">
-                    {past.length} {past.length === 1 ? "talk" : "talks"}
+                    {upcoming.length - 1 + past.length} {upcoming.length - 1 + past.length === 1 ? "talk" : "talks"}
                   </span>
                 </div>
               </Reveal>
