@@ -215,13 +215,17 @@ export default async function PiecePage({ params }: { params: Promise<PageParams
               )}
             </div>
 
-            <Heading level={1} className="mt-4">
-              {entry.title}
-            </Heading>
-            {entry.description && (
-              // Phones: the dek in the rust accent (the deeper shade, for 4.5:1+ at this size).
-              <Subtitle className="max-sm:text-highlight-strong">{entry.description}</Subtitle>
-            )}
+            {/* xl+: the "In this piece" rail starts beside the body, so the
+                title and dek run on into the rail's gutter (w-52 + gap). */}
+            <div className="xl:-mr-52">
+              <Heading level={1} className="mt-4">
+                {entry.title}
+              </Heading>
+              {entry.description && (
+                // Phones: the dek in the rust accent (the deeper shade, for 4.5:1+ at this size).
+                <Subtitle className="max-sm:text-highlight-strong">{entry.description}</Subtitle>
+              )}
+            </div>
 
             {/* Byline: who, how long, when — the commitment cost at a glance. */}
             <div className="mt-6 flex items-center gap-3 sm:mt-8">
@@ -260,12 +264,15 @@ export default async function PiecePage({ params }: { params: Promise<PageParams
               </div>
             )}
 
-            <div className={`article-body ${entry.audience ? 'mt-6 sm:mt-10' : 'mt-9 sm:mt-16'}`}>
-              {content}
-            </div>
+            {/* Positioned wrapper: the navigator's rail spans only the body. */}
+            <div className="relative">
+              <div className={`article-body ${entry.audience ? 'mt-6 sm:mt-10' : 'mt-9 sm:mt-16'}`}>
+                {content}
+              </div>
 
-            <ArticleEnd />
-            <ArticleNavigator />
+              <ArticleEnd />
+              <ArticleNavigator />
+            </div>
           </article>
 
           <ArticleFooter entry={entry} related={related} />
