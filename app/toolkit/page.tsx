@@ -7,6 +7,7 @@ import {
   CodeBlock,
   Figure,
   LinkCard,
+  SocialPost,
   Quote,
   Stat,
   StatRow,
@@ -78,6 +79,23 @@ const TOOLS: Tool[] = [
   <Stat value="+152%" label="more pull requests" />
   <Stat value="+27%" label="more deliverables" />
 </StatRow>`,
+  },
+  {
+    name: 'SocialPost',
+    tag: '<SocialPost>',
+    purpose: 'An embedded post from X, LinkedIn, Threads or Bluesky, as static HTML.',
+    demo: (
+      <SocialPost href="https://x.com/sama/status/2089785307315200028" author="Sam Altman" handle="sama">
+        Model progress is now extremely rapid, and we always said we would take action if we felt that model capabilities required it.
+      </SocialPost>
+    ),
+    mdx: `<SocialPost
+  href="https://x.com/sama/status/…"
+  author="Sam Altman"
+  handle="sama"
+>
+  The post's text.
+</SocialPost>`,
   },
   {
     name: 'LinkCard',

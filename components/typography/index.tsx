@@ -17,8 +17,9 @@ import { LinkCard } from './LinkCard';
 import { Stat, StatRow } from './Stat';
 import { Rewind, RewindItem } from './Rewind';
 import { Video } from './Video';
+import { SocialPost } from './SocialPost';
 
-export { Heading, Subtitle, Paragraph, Bold, Italic, Quote, Figure, AudioNote, Subnote, Citation, Tag, TagList, Link, UnorderedList, OrderedList, ListItem, CodeBlock, Callout, LinkCard, Stat, StatRow, Rewind, RewindItem, Video };
+export { Heading, Subtitle, Paragraph, Bold, Italic, Quote, Figure, AudioNote, Subnote, Citation, Tag, TagList, Link, UnorderedList, OrderedList, ListItem, CodeBlock, Callout, LinkCard, Stat, StatRow, Rewind, RewindItem, Video, SocialPost };
 
 /**
  * The MDX component map: standard markdown syntax (`**bold**`, `# heading`,
@@ -56,4 +57,5 @@ export const typographyComponents: MDXComponents = {
   Rewind,
   RewindItem,
   Video,
+  SocialPost,
 };
