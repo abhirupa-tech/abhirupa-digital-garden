@@ -1,0 +1,283 @@
+---
+title: "I'm Betting on 5 AI Trends for 2027: The First Is My Agent Learning to Shut Up"
+slug: "five-ai-bets-for-2027"
+section: "field-notes"
+type: "Essay"
+description: "A frontend engineer's AI predictions on quieter agents, life after chatbots, and why your niche developer title won't survive."
+tags: ["Artificial Intelligence", "AI", "Data Science", "Programming", "Software Development"]
+date: "2026-12-26"
+cover: "https://miro.medium.com/v2/resize:fit:2000/0*P4Yg4Su1ghvOSQLl.jpg"
+coverAlt: "Still from The Big Bang Theory, season 1, episode 9"
+coverCaption: "The Big Bang Theory, season 1, episode 9 (CBS / Warner Bros.)"
+aspect: "wide"
+draft: false
+---
+
+**These are my top 5 bets for what the future of AI would look like in 2027:**
+
+> 1. AI agents will learn when to stay silent.
+> 2. Interfaces will move past chat, into voice, vision and the apps you already use.
+> 3. Trust and safety will be built into the interface itself.
+> 4. Agent memory will get its own user experience.
+> 5. Niche developer roles will flatten into "member of technical staff".
+
+*I dictated this blog and used AI to help edit and research it. All thoughts,
+views, ideas and almost all words are mine.*
+
+There's an early episode of *The Big Bang Theory* where Sheldon, Leonard,
+Howard and Raj send a signal all around the world, over the internet, just to
+switch on a lamp in their own living room. Penny watches the whole thing and
+asks them why.
+
+This scene is impactful.
+
+Last year, I still remember having to click a button to merge a PR. I don't
+remember doing that even once in the last couple of months.
+
+Given the way AI is going, my bet is that by 2027 we are not even going to
+touch GitHub manually. Your agent is going to do everything for you, and your
+job will be to orchestrate the entire process.
+
+> And that is going to be the next bottleneck in technology: human intervention and decision making.
+
+## 1. Agents will learn when to stay silent
+
+The first thing that I'm going to bet on is that agents are going to be more
+autonomous.
+
+I use agents to fill up a lot of Google Forms, and most of the time the content
+is the same. But there's always a terms and conditions checkbox. The terms are
+pretty generic, and I don't need to go and read them every time.
+
+So I did ask my agent: *"Hey, if there are terms and conditions and they are
+the same, I want you to auto accept them."*
+
+### But it kept interrupting me, whereas I had given it clear instructions not to
+
+There's this talk by Sydney Runkle from LangChain on
+[proactive agent engineering](https://finance.biggo.com/podcast/285de1c944746574),
+and there's a very nice point there. Context engineering was about giving
+agents the correct context around their work: memory, things they can refer to,
+and harnesses that bind them.
+
+<Video
+  id="cjiIvQqN5eI"
+  title="Proactive Agent Engineering - Sydney Runkle, LangChain"
+  caption="Proactive Agent Engineering, by Sydney Runkle (LangChain)"
+/>
+
+*But this entire thing is going to flip.*
+
+Context engineering is still going to be very relevant, but not just for
+agents. It's going to be applicable to us as humans, and she very rightly
+called it *attention engineering*. We are going to let agents decide what
+deserves our time and attention, and what can be carried out without us.
+
+It's also a way to teach the agent when to be silent, because silence is a very
+high signal.
+
+> It teaches the agent what your attention is worth.
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:1400/1*Na_dJXaVL5J3GT6UdzdrdQ.png"
+  alt="Illustration of an agent deciding when to interrupt its user"
+  caption="Image generated with AI"
+/>
+
+## Ask less, ask better
+
+There's a very interesting paper on this:
+[Ask Less, Ask Better: Allocating User Attention in Proactive LLM Agents with Interruption Budgets](https://arxiv.org/abs/2610.24411)
+(Zhang et al., October 2026). It studies the questions that a model interrupts
+its work to ask you, and how necessary they are.
+
+It starts by setting an *interruption budget*, which is how many questions the
+agent can ask. Then it puts a cost on the *user's attention*, based on *how
+clear and concise each question is*, how *difficult it is to respond to*, and
+*how necessary it was to ask at all*.
+
+The paper proposes a *memory-guided review agent*, which remembers what you
+asked for, what you've already answered and what it has found out so far. If a
+question is non-discretionary, like signing in, it goes to the user. If it is
+discretionary, the agent makes a call:
+
+- **Approve** the question
+- **Substitute** it with a clearer, more narrowly scoped one
+- **Block** it, because the answer is already in memory or the agent can look
+  it up
+
+And it works, at least with simulated users. Limiting the agents to one to
+three questions cut the cost to the user's attention by 36 to 73%, and they
+kept 86 to 94% of their task score.
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:1400/1*kso7XC4yvyqhOY3grO0zxg.png"
+  alt="Illustration of an interruption budget: approve, substitute or block a question"
+  caption="Image generated with AI"
+/>
+
+So we're going to hand over more to the agent, and most of the engineering is
+going to be about giving humans the right context to guide it.
+
+## 2. Interfaces will move past chat
+
+I had an interesting conversation with a designer on my team, who said that the
+only time he uses an agent is when he is working. In his daily life, he doesn't
+have a lot of opportunities for using OpenAI or Claude… And he pulled my leg
+and called me Gen Z, which I kind of am, because the last time I used an agent
+was to order food from Zomato.
+
+> The focus in 2027 would be more around making agents, and technology accessible.
+
+### Voice is the obvious first step
+
+This is something we've already seen with
+[Skydive](https://venturebeat.com/orchestration/openai-unveils-skydive-a-persistent-audio-visual-agent-that-controls-your-entire-computer-by-voice-in-near-realtime),
+where OpenAI plays with voice as a very versatile modality of work, but that
+still has a long way to go.
+
+<Video
+  id="6gyrfZ_eLEo"
+  title="OpenAI SkyDive - You Must Try This Extremely Fast AI Model!"
+/>
+
+The biggest bottleneck is that even if agents can respond at *the speed of
+one's thought*, as was advertised by Skydive, we are still blocked by how
+quickly user interfaces can respond. In 2027, I am predicting that we'll see
+that change.
+
+We'll also probably see agents making tech accessible to people who are not
+that tech savvy, or to the older generation. Voice is a very good modality for
+that, and so is vision.
+
+## Bring the agent to the screen you already have
+
+We already have three pieces in place:
+
+- MCP connects agents to tools
+- A2A handles inter-agent communication
+- AG-UI lets agents communicate with the user via user interfaces
+
+The pattern is that instead of building a new chat, you bring agents into the
+frontend that you already have. Slack, where I work, has
+[coding channels](https://alternativeto.net/news/2026/8/slack-launches-slack-code-with-dedicated-channels-for-teams-to-code-with-ai-agents/),
+so that's one example.
+
+There's already a standard called
+[A2UI](https://a2ui.org/specification/v1.0-a2ui/), where your app defines the
+components an agent is allowed to use. What I'd like to see in 2027 is an
+entire Fluent UI or an entire Tailwind component set that works with agents out
+of the box.
+
+## 3. Trust will have to be built into the interface
+
+In August, Sam Altman [posted this](https://x.com/sama/status/2089785307315200028):
+
+> "We have paused some frontier RL training to ensure that we can meet the appropriate alignment, security and monitoring standards for the new level of capabilities in front of us. Model progress is now extremely rapid, and we always said we would take action if we felt that model…"
+
+He was talking about training models, and I think the same goes for agents.
+Safety and trust have to be built in before agents advance at the rate that
+they are.
+
+Prompt injection, where hidden text tricks an agent into following somebody
+else's instructions, is becoming a serious threat, and it can happen in the UI
+layer itself. So generative UI should render only from a *fixed catalog of
+trusted components*, and those components should be safe and secure
+themselves.
+
+## The code works, but is it safe?
+
+If an agent is building frontend code, it will work. But sometimes it may still
+leave your website open to *cross-site scripting* (XSS), which is when an
+attacker gets their own code to run on your page.
+
+In Veracode's October 2026 tests, AI-generated code passed the cross-site
+scripting checks only 18% of the time.
+
+It gets worse with older languages.
+[Veracode](https://www.veracode.com/blog/2026-security-year-in-review/) found
+that AI-generated Java code failed security checks nearly 7 out of 10 times,
+likely because the models were trained on a lot of insecure legacy Java code.
+So if your team is still building on a legacy codebase, security is something
+that you need to take care of.
+
+## 4. Agent memory will get its own user experience
+
+In that LangChain talk from my first bet, Runkle also spoke about how she
+configured her agent to *dream*. Every night it runs a cron job that picks up
+the traces, that is, the entire work that the agent has done during the day,
+goes through the feedback, and builds that into the memory.
+
+But if an agent is going to write its own memory while I'm asleep, I'd like to
+see what it wrote. So agentic memory also needs a user experience: what the
+agent should remember, when it should ask, and how a user corrects a fact that
+is now wrong.
+
+## What a memory screen could look like
+
+*Metamemory* is about what people remember and how they regulate those
+memories. It comes from psychology, and the authors of
+[MemoSync](https://arxiv.org/html/2611.24165v1) (Zhang et al., November 2026)
+apply it to how a developer and an agent can co-manage memory.
+
+Today, when an agent is working on a task, you don't get to see what context it
+is applying. You only get to know that it was the wrong context when the agent
+happens to mention it in its reply. By then the turn is over.
+
+MemoSync brings that control into the task itself:
+
+- **Before the task**, the agent suggests memories, and you accept, edit or
+  dismiss them. What you keep lives on a *memory board*.
+- **During the task**, you see which memories it is using.
+- **After the task**, you see which ones shaped the result.
+
+<Figure
+  src="https://miro.medium.com/v2/resize:fit:1400/0*8Z-Cveo_WCtrPV21.png"
+  alt="MemoSync interface showing a memory board the developer and agent co-manage"
+/>
+
+I believe we'll see a lot more of these memory interfaces in 2027.
+
+## 5. We'll all be members of technical staff
+
+This is my personal take, and I've been talking about it very openly. We will
+no longer have very dedicated niche software developers, as in app developers,
+or frontend, backend or database experts.
+
+What we'll see more of is a flattened out structure of *member of technical
+staff*. OpenAI, Anthropic and Thinking Machines Lab
+[use the title](https://www.hcamag.com/us/specialization/recruitment/ai-labs-are-giving-everyone-the-same-title-does-seniority-still-matter/594259)
+without adding a seniority to it. LinkedIn
+[merged](https://pearpages.com/blog/2026/08/10/linkedins-full-stack-builder-what-actually-got-merged)
+product managers, designers and engineers into "full-stack builders".
+
+Every person is responsible for their own contribution, and because of AI,
+every person is enabled to make their best one.
+
+> The gap between a new engineer and a senior engineer is just going to come down to who can see the flaws and match the pace that AI is taking in a better way.
+
+At Slack, we have our own design system that's called
+[Slack Kit](https://slack.engineering/the-gradual-design-system-how-we-built-slack-kit/).
+On many occasions, when I was building user flows within Slack with AI, it went
+ahead and created new components.
+
+Now, I wouldn't call it 100% the AI's fault, because the design had a slightly
+different variant of a component that we already had. A human would have taken
+the calculated decision to reuse it, instead of creating something totally new
+just for a slightly different look. But the AI tried to match pixels, and when
+it saw that the components differ, it went ahead and created a new one.
+
+That kind of informed decision making still relies on us as engineers, and I
+believe that in 2027 this is going to improve.
+
+There's also a post I read this week where the AI went much further. A founder
+was using Claude Opus 5.6 on his production codebase, and he had a "decision
+board" with the decisions that he had already made.
+
+The more products you build and the more you read, the better you get at seeing
+the flaws.
+
+***See you in December 2027***
+
+*Those are my five bets. I'm writing this in the last week of 2026, and I'll
+come back to this post next December and mark each one right or wrong.*
