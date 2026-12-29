@@ -50,6 +50,16 @@ export const labProjects: LabProject[] = [
     preview: 'rec',
     scale: '100 ms',
   },
+  {
+    slug: 'agentry-ui',
+    title: 'agentry-ui',
+    caption: 'Web components that show what agents write, safely and fast.',
+    tags: ['Web Components', 'WebAssembly', 'Storybook'],
+    status: 'wip',
+    href: '/lab/agentry-ui/',
+    poster: '/lab/agentry-ui/poster.webp',
+    scale: '1 event',
+  },
 ];
 
 export const labProjectBySlug = Object.fromEntries(

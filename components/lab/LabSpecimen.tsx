@@ -43,8 +43,12 @@ export function LabSpecimen({
           ) : Preview ? (
             <Preview />
           ) : project.poster ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={cloudinaryUrl(project.poster, { width: 1000 })} alt="" className="h-full w-full object-cover" />
+            // A screenshot sits inset like a small window, clear of the
+            // specimen's corner marks and labels.
+            <div className="absolute inset-x-[9%] top-[17%] bottom-[16%] overflow-hidden rounded-md bg-white shadow-[0_14px_36px_-16px_rgba(40,25,10,0.45)] ring-1 ring-black/10 transition-transform duration-700 ease-out group-hover:scale-[1.02]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={cloudinaryUrl(project.poster, { width: 1000 })} alt="" className="h-full w-full object-cover object-left-top" />
+            </div>
           ) : (
             <div className="h-full w-full bg-linear-to-br from-sand-deep via-sand to-rust" />
           )}
