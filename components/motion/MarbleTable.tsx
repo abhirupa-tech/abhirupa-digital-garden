@@ -32,15 +32,15 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
  * when the area is off-screen.
  */
 
-const R = 10; // marble radius, px
-const GAP = 29; // grid spacing, px
+const R = 15; // marble radius, px
+const GAP = 44; // grid spacing, px
 const DT = 1 / 360;
 const E_BALL = 0.94;
 const E_WALL = 0.5;
 const MU_BALL = 0.06; // tangential friction between marbles
 const ROLL = 210; // rolling resistance, px/s^2
 const DRAG = 0.28; // air drag, 1/s
-const MAX_PULL = 130; // px
+const MAX_PULL = 160; // px
 const MAX_SPEED = 1500; // px/s
 const CUE = 7; // the white marble (bottom middle)
 
@@ -56,8 +56,9 @@ type Ball = {
 };
 
 const COLORS = {
-  light: { ink: 0x231c18, rust: 0xdc5f16, gradTop: 0x24160e, gradBottom: 0xd4672a, cue: 0xf5f3ef, shadow: 0.24, guide: '42,35,32' },
-  dark: { ink: 0xb9a690, rust: 0xe26a22, gradTop: 0xb9a690, gradBottom: 0xc95b20, cue: 0xffffff, shadow: 0.55, guide: '243,231,211' },
+  light: { ink: 0x231c18, rust: 0xdc5f16, gradTop: 0x24160e, gradBottom: 0xd4672a, cue: 0xf5f3ef, shadow: 0.24, env: 0.6, hemi: 0.85, guide: '42,35,32' },
+  // Dark mode: the same marbles, reflecting a dim room instead of a bright one
+  dark: { ink: 0x231c18, rust: 0xdc5f16, gradTop: 0x24160e, gradBottom: 0xd4672a, cue: 0xf5f3ef, shadow: 0.6, env: 0.22, hemi: 0.35, guide: '243,231,211' },
 };
 
 /* ---------------- sound ---------------- */
@@ -164,7 +165,8 @@ export default function MarbleTable({ className = '' }: { className?: string }) 
     pm.dispose();
     const cam = new THREE.OrthographicCamera(0, 1, 0, -1, -1000, 1000);
     cam.position.z = 500;
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7a6a, 0.85));
+    const hemi = new THREE.HemisphereLight(0xffffff, 0x8a7a6a, 0.85);
+    scene.add(hemi);
     const sun = new THREE.DirectionalLight(0xfff3e2, 2.3);
     const sunDir = new THREE.Vector3(-0.42, 0.5, 1).normalize();
     sun.castShadow = true;
@@ -217,6 +219,8 @@ export default function MarbleTable({ className = '' }: { className?: string }) 
       mats.ink.color.setHex(c.ink); mats.rust.color.setHex(c.rust); mats.cue.color.setHex(c.cue);
       paint(c.gradTop, c.gradBottom);
       floorMat.opacity = c.shadow;
+      scene.environmentIntensity = c.env;
+      hemi.intensity = c.hemi;
       guideRGB = c.guide;
     };
     applyTheme();
