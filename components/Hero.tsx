@@ -9,7 +9,7 @@ import { Wave } from './Wave';
 import dynamic from 'next/dynamic';
 
 // WebGL dunes load after first paint and only in the browser.
-const DuneField = dynamic(() => import('./motion/DuneField'), { ssr: false });
+const DuneField = dynamic(() => import('./motion/DuneScene'), { ssr: false });
 
 export function Hero() {
   const reduce = useReducedMotion();
