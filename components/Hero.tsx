@@ -6,6 +6,7 @@ import { SocialIcons } from './SocialIcons';
 import { EmberPhrase } from './motion/EmberPhrase';
 import { HeroSparkDivider } from './motion/HeroSparkDivider';
 import { Wave } from './Wave';
+import { MarbleSlot } from './motion/MarbleSlot';
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -52,6 +53,8 @@ export function Hero() {
           <SocialIcons mobileIconsOnly />
         </motion.div>
       </div>
+
+      <MarbleSlot />
 
       <Wave tone="sand" className="absolute inset-x-0 bottom-0" />
     </header>
