@@ -77,6 +77,8 @@ export function AnimatedTitle({
 
   return (
     <motion.span
+      // The element that morphs into the article's title on navigation.
+      data-vt-title=""
       variants={titleVariants}
       transition={{ duration: reduce ? 0 : 0.4, ease: EASE }}
       style={{ transformOrigin: 'left center' }}
