@@ -7,6 +7,7 @@ import { createPortal } from 'react-dom';
 import { zones, visibleZones } from '@/lib/data';
 import { site } from '@/lib/site';
 import { ThemeToggle } from './ThemeToggle';
+import { BrandMark } from './BrandMark';
 
 // Article pages (/section/slug) and home render the fixed left icon rail on
 // desktop, so the bar's left edge is inset past it there.
@@ -182,8 +183,8 @@ function MobileMenu({ path }: { path: string }) {
       className="fixed inset-0 z-[100] flex h-dvh flex-col overflow-hidden bg-primary-bg/80 backdrop-blur-2xl lg:hidden"
     >
       <div className="flex items-center justify-between gap-6 px-6 py-3 md:px-10">
-        <Link href="/" onClick={close} className="font-display text-lg leading-none text-parchment">
-          {site.name}
+        <Link href="/" onClick={close} aria-label={`${site.name}, home`} className="-m-1 p-1 text-parchment">
+          <BrandMark className="h-7 w-7" />
         </Link>
         <button type="button" onClick={close} aria-label="Close menu" className={btn}>
           {toggle}
@@ -310,9 +311,9 @@ export function TopNav() {
         <Link
           href="/"
           aria-label={`${site.name}, home`}
-          className="font-display text-lg leading-none text-parchment transition-colors duration-300 hover:text-highlight"
+          className="-m-1 rounded-md p-1 text-parchment transition-transform duration-300 ease-out hover:rotate-90"
         >
-          {site.name}
+          <BrandMark className="h-7 w-7" />
         </Link>
 
         <div className="hidden items-center gap-8 lg:flex">
