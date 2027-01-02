@@ -16,6 +16,7 @@ import { Callout } from './Callout';
 import { LinkCard } from './LinkCard';
 import { Stat, StatRow } from './Stat';
 import { Rewind, RewindItem } from './Rewind';
+import { Gallery } from './Gallery';
 import { Video } from './Video';
 import { SocialPost } from './SocialPost';
 
@@ -57,5 +58,6 @@ export const typographyComponents: MDXComponents = {
   Rewind,
   RewindItem,
   Video,
+  Gallery,
   SocialPost,
 };
