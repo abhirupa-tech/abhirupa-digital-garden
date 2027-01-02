@@ -188,6 +188,7 @@ export default async function PiecePage({ params }: { params: Promise<PageParams
             <figure className="zone-read pt-20 sm:pt-24">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
+                data-vt-hero="media"
                 src={cloudinaryUrl(entry.cover, { width: 2000 })}
                 alt={entry.coverAlt || entry.title}
                 fetchPriority="high"

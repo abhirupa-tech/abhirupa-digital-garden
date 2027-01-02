@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { site } from '@/lib/site';
 import { TopNav } from '@/components/TopNav';
+import { MotionInit } from '@/components/motion/MotionInit';
 import './globals.css';
 
 // 4-level serif hierarchy loaded as CSS variables (see tailwind.config.ts).
@@ -254,6 +255,7 @@ export default function RootLayout({
       <head>
         <ThemeInit />
         <PlatformFontFix />
+        <MotionInit />
         <StructuredData />
         <link rel="alternate" type="application/rss+xml" title={site.name} href="/feed.xml" />
         {/* Without JavaScript the fade-in animations never run, so show

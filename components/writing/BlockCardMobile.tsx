@@ -19,6 +19,8 @@ const DEFAULT_TONE = 'bg-[#f2cfb8] text-[#3a1d12] dark:bg-[#7a3b24] dark:text-[#
 export function BlockCardMobile({ item, tone = DEFAULT_TONE }: { item: WritingItem; tone?: string }) {
   return (
     <a
+      data-tilt
+      data-vt
       href={item.href}
       className="group flex flex-col overflow-hidden rounded-[14px] bg-[#fffcf1] dark:bg-secondary-bg shadow-[0px_1px_3px_rgba(0,0,0,0.15)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
     >

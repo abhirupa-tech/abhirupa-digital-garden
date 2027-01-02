@@ -37,6 +37,7 @@ export function HoverLink({
 }) {
   return (
     <motion.a
+      data-vt=""
       href={href}
       aria-label={ariaLabel}
       target={external ? '_blank' : undefined}

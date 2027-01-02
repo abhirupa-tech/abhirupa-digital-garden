@@ -26,9 +26,9 @@ export function LabSpecimen({
   const Preview = project.preview ? LAB_PREVIEWS[project.preview] : null;
 
   return (
-    <a href={project.href} className="lab-specimen group block focus-visible:outline-none">
+    <a data-vt href={project.href} className="lab-specimen group block focus-visible:outline-none">
       {/* Viewing window */}
-      <div className={`relative overflow-hidden ${compact ? 'aspect-[4/3] lg:aspect-video' : 'aspect-[4/3]'} rounded-lg bg-[#f3ede1] ring-1 ring-black/10 transition-[box-shadow] duration-500 group-hover:ring-highlight/50 group-focus-visible:ring-2 group-focus-visible:ring-highlight dark:bg-[#121110] dark:ring-white/10`}>
+      <div data-tilt data-vt-media className={`relative overflow-hidden ${compact ? 'aspect-[4/3] lg:aspect-video' : 'aspect-[4/3]'} rounded-lg bg-[#f3ede1] ring-1 ring-black/10 transition-[box-shadow] duration-500 group-hover:ring-highlight/50 group-focus-visible:ring-2 group-focus-visible:ring-highlight dark:bg-[#121110] dark:ring-white/10`}>
         <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.025]">
           {project.video ? (
             <video

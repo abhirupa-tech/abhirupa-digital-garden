@@ -107,6 +107,7 @@ export default function AgentryUiPage() {
             target="_blank"
             rel="noreferrer"
             aria-label="Open the agentry-ui Storybook"
+            data-vt-hero="media"
             className="group block overflow-hidden rounded-2xl border border-black/[0.12] bg-[#f6f6f4] shadow-[0_24px_60px_-30px_rgba(40,25,10,0.35)] transition-[border-color,transform] duration-500 hover:-translate-y-0.5 hover:border-highlight/50 dark:border-white/[0.1]"
           >
             <div className="flex items-center gap-2 border-b border-black/[0.08] bg-white/80 px-4 py-2.5">

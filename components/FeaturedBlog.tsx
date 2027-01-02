@@ -94,7 +94,7 @@ export function FeaturedBlog({ entry }: { entry: ContentEntry }) {
         >
           {/* Left: cover with its tag row below */}
           <div className="min-w-0">
-            <div className="overflow-hidden rounded-2xl border border-parchment/10 shadow-sm">
+            <div data-tilt="2" data-vt-media className="overflow-hidden rounded-2xl border border-parchment/10 shadow-sm">
               <CoverImage
                 src={entry.cover}
                 alt={entry.title}

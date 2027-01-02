@@ -33,6 +33,8 @@ export function FieldNotesCards({ zone, entries }: { zone: Zone; entries: Conten
         {items.map((entry, i) => (
           <Reveal from="right" delay={0.08 * i} key={entry.slug} as="article">
             <a
+              data-tilt="2"
+              data-vt
               href={`/${entry.section}/${entry.slug}/`}
               // A soft, padded row: the cover inset with its own rounded frame on
               // the left, then type · date, the title and a two-line summary. Title and

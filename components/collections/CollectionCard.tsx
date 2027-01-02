@@ -57,6 +57,8 @@ export function CollectionCard({ entry }: { entry: ContentEntry }) {
   if (entry.section === 'field-notes') {
     return (
       <HoverLink
+        data-tilt
+        data-vt
         href={href}
         className="group block overflow-hidden rounded-2xl border border-black/10 bg-[#f9f8f4] dark:border-white/10 dark:bg-secondary-bg"
       >
@@ -85,6 +87,8 @@ export function CollectionCard({ entry }: { entry: ContentEntry }) {
   if (entry.section === 'design-thinking') {
     return (
       <HoverLink
+        data-tilt
+        data-vt
         href={href}
         className="group block rounded-2xl border border-rust/20 bg-[#fbe8dd] p-5 dark:bg-rust/10"
       >
@@ -112,6 +116,8 @@ export function CollectionCard({ entry }: { entry: ContentEntry }) {
   // The Practice (and any other) → text-only index card, no imagery, no icon.
   return (
     <HoverLink
+      data-tilt
+      data-vt
       href={href}
       className="group block rounded-2xl border border-parchment/12 bg-[#f9f8f5]/60 p-5 dark:bg-secondary-bg/60"
     >

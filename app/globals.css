@@ -789,3 +789,108 @@
     transform: none !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Card tilt (driven by components/motion/MotionInit.tsx). A card marked
+   data-tilt leans toward the pointer only while hovered, with a soft light
+   that follows it. It settles back slowly when the pointer leaves.
+   --------------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-tilt] {
+    transform: perspective(1100px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+  [data-tilt][data-tilting] {
+    transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  [data-tilt] > .tilt-glare {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at var(--glare-x, 50%) var(--glare-y, 50%),
+      rgb(255 250 240 / 0.38),
+      rgb(255 250 240 / 0.1) 28%,
+      transparent 60%
+    );
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  [data-tilt][data-tilting] > .tilt-glare {
+    opacity: 1;
+  }
+  .dark [data-tilt] > .tilt-glare {
+    background: radial-gradient(
+      circle at var(--glare-x, 50%) var(--glare-y, 50%),
+      rgb(255 230 205 / 0.16),
+      transparent 55%
+    );
+    mix-blend-mode: screen;
+  }
+}
+[data-tilt] {
+  position: relative;
+}
+
+/* ---------------------------------------------------------------------------
+   Linked page transitions (cross-document view transitions). The opened
+   card's image and title morph into the new page's hero; everything else
+   cross-fades with a slight rise. Browsers without support just navigate.
+   --------------------------------------------------------------------------- */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+::view-transition-group(*) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-old(root) {
+  animation: vt-root-out 0.25s ease both;
+}
+::view-transition-new(root) {
+  animation: vt-root-in 0.5s 0.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* The image keeps its crop while the frame changes shape, instead of stretching. */
+::view-transition-image-pair(vt-media) {
+  overflow: hidden;
+  border-radius: 1rem;
+}
+::view-transition-old(vt-media),
+::view-transition-new(vt-media) {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+/* Titles scale with the move (anchored top-left) and hand over early, so
+   the two line-wraps never sit on top of each other for long. */
+::view-transition-old(vt-title),
+::view-transition-new(vt-title) {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: left top;
+}
+::view-transition-old(vt-title) {
+  animation: vt-root-out 0.2s ease both;
+}
+::view-transition-new(vt-title) {
+  animation: vt-title-in 0.4s 0.12s ease both;
+}
+@keyframes vt-title-in {
+  from { opacity: 0; }
+}
+@keyframes vt-root-out {
+  to { opacity: 0; }
+}
+@keyframes vt-root-in {
+  from { opacity: 0; transform: translateY(10px); }
+}

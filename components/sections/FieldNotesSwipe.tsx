@@ -108,6 +108,7 @@ export function FieldNotesSwipe({ items }: { items: WritingItem[] }) {
           const on = i === active;
           return (
             <a
+              data-vt
               key={`${copy}-${item.href}`}
               href={item.href}
               // Only the middle copy is reachable by keyboard and screen readers.

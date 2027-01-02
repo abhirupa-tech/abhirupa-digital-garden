@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { slidesReady, type Talk } from '@/lib/speaking';
 import { formatDate } from '@/lib/format';
 import { site } from '@/lib/site';
@@ -49,7 +48,10 @@ export function NextUp({ talk }: { talk: Talk }) {
   ];
 
   return (
-    <Link
+    <a
+      data-vt
+      data-vt-media
+      data-tilt="1"
       href={`/speaking/${talk.id}/`}
       className="group relative isolate block overflow-hidden rounded-[1.75rem] bg-[#1c1410] px-6 py-12 sm:px-10 md:min-h-[26rem] md:py-16 lg:px-16 lg:py-20"
     >
@@ -82,7 +84,7 @@ export function NextUp({ talk }: { talk: Talk }) {
           </span>
         </span>
       </div>
-    </Link>
+    </a>
   );
 }
 
@@ -92,7 +94,8 @@ function Row({ talk, n, upcoming }: { talk: Talk; n: number; upcoming: boolean }
   const up = materials(talk);
   return (
     <li className="border-b border-hairline">
-      <Link
+      <a
+        data-vt
         href={`/speaking/${talk.id}/`}
         className="group grid grid-cols-[2.75rem_1fr_auto] items-start gap-x-4 py-5 sm:grid-cols-[3.5rem_1fr_11rem_auto] sm:gap-x-6"
       >
@@ -128,7 +131,7 @@ function Row({ talk, n, upcoming }: { talk: Talk; n: number; upcoming: boolean }
         <span className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline text-parchment transition-colors duration-300 group-hover:border-highlight group-hover:bg-highlight group-hover:text-primary-bg">
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-px" />
         </span>
-      </Link>
+      </a>
     </li>
   );
 }

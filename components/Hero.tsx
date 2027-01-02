@@ -6,6 +6,10 @@ import { SocialIcons } from './SocialIcons';
 import { EmberPhrase } from './motion/EmberPhrase';
 import { HeroSparkDivider } from './motion/HeroSparkDivider';
 import { Wave } from './Wave';
+import dynamic from 'next/dynamic';
+
+// WebGL dunes load after first paint and only in the browser.
+const DuneField = dynamic(() => import('./motion/DuneField'), { ssr: false });
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -18,7 +22,8 @@ export function Hero() {
 
   return (
     <header id="top" className="relative overflow-hidden">
-      <div className="zone pt-24 pb-16 md:pt-32 md:pb-20">
+      <DuneField className="absolute inset-0 h-full w-full" />
+      <div className="zone relative z-10 pt-24 pb-16 md:pt-32 md:pb-20">
         <motion.p {...rise(0.1)} className="label mb-5 sm:mb-8">
           <span className="sm:hidden">AI Frontend Engineer</span>
           <span className="hidden sm:inline">
@@ -53,7 +58,7 @@ export function Hero() {
         </motion.div>
       </div>
 
-      <Wave tone="sand" className="absolute inset-x-0 bottom-0" />
+      <Wave tone="sand" className="absolute inset-x-0 bottom-0 z-10" />
     </header>
   );
 }

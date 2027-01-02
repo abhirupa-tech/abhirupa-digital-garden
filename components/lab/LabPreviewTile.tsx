@@ -21,6 +21,8 @@ export function LabPreviewTile({
 
   return (
     <a
+      data-tilt
+      data-vt
       href={project.href}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-black/[0.12] bg-secondary-bg/40 transition-all duration-300 hover:-translate-y-0.5 hover:border-highlight/60 hover:bg-white/70 hover:shadow-sm dark:border-white/[0.08] dark:hover:border-highlight/60 dark:hover:bg-white/[0.06]"
     >
